@@ -1,0 +1,567 @@
+
+Running 38 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:11:6 › log in as faculty and save the session (6.9s)
+  ✓   2 [setup] › tests/auth.setup.ts:40:6 › log in as student and save the session (7.2s)
+  ✓   3 [setup] › tests/auth.setup.ts:69:6 › log in as junior faculty and save the session (5.7s)
+QB | starting numbers: questions in the bank 0 | dashboard Total MCQs 274
+QB | QB-00-warmup | saved: true, took 209 s
+QB | QB-00 | warm-up: the first save after a quiet period took 209 s (saved: true)
+NOTE | Cold start (by design, as the developer says): the first save after a quiet period took 209 s; later saves take about 3 s
+  ✓   4 [chromium] › tests/questions.spec.ts:887:5 › QB-00: clean start (delete any qa_qb_ leftover, note the starting numbers) (5.4m)
+QB | QB-01 | search box disabled: true
+QB | QB-01 | Actions menu: [{"t":"Add QuestionWrite a new MCQ","d":false},{"t":"Bulk Add QuestionsUpload from Excel","d":false},{"t":"Export QuestionsAll questions","d":true}]
+  ✓   5 [chromium] › tests/questions.spec.ts:919:5 › QB-01: an empty bank shows the empty message and Export is greyed out (13.0s)
+QB | QB-02-saved | saved: true, took 4 s
+QB | QB-02 | row: "qa_qb_main lead-in Dr. Asad Mansoor Khan just now"
+  ✓   6 [chromium] › tests/questions.spec.ts:949:5 › QB-02: add a question with every field; it shows in the list with author and time (1.0m)
+QB | QB-02b-saved | saved: true, took 4 s
+QB | QB-02b | typed order: ["qa_qb_zebra","qa_qb_apple","qa_qb_mango","qa_qb_cherry"]
+QB | QB-02b | saved order: ["qa_qb_zebra","qa_qb_apple","qa_qb_mango","qa_qb_cherry"]
+QB | QB-02b | letter styles: ["rgb(0, 117, 149)|rgb(255, 255, 255)|rgb(255, 255, 255)","rgb(199, 211, 214)|rgb(22, 35, 42)|rgb(22, 35, 42)","rgb(199, 211, 214)|rgb(22, 35, 42)|rgb(22, 35, 42)","rgb(199, 211, 214)|rgb(22, 35, 42)|rgb(22, 35, 42)"]
+QB | QB-02b | marked letter index (-1 = could not tell): 0
+NOTE | plain options keep the typed order: they are not sorted
+  ✘   7 [chromium] › tests/questions.spec.ts:994:5 › QB-02b (extra test): plain options are sorted alphabetically and the correct answer stays on its text (59.1s)
+QB | QB-02d-saved | saved: true, took 3 s
+QB | QB-02d | typed: ["one","two","A & B","None of the above"] | saved: ["one","two","A & B","None of the above"]
+  ✓   8 [chromium] › tests/questions.spec.ts:1058:5 › QB-02d (extra test): options that refer to other options (A & B, None of the above) keep their meaning (56.5s)
+QB | QB-02c | lengths kept: [650,200,1000,80]
+QB | QB-02c | counters on the page: [{"c":"650 / 650","seen":true},{"c":"200 / 200","seen":true},{"c":"1000 / 1000","seen":true},{"c":"80 / 80","seen":true}]
+NOTE | each box stops at its limit; a counter 'n / limit' shows only from 95 % of the limit, so the limit is not visible before the user gets close to it
+  ✓   9 [chromium] › tests/questions.spec.ts:1092:5 › QB-02c (extra test): character limits (vignette 650, lead-in 200, explanation 1000, option 80) (36.5s)
+QB | QB-03 | message: ["Lead-In Is Required","Lead-in is required"]
+  ✓  10 [chromium] › tests/questions.spec.ts:1144:5 › QB-03: a question without a lead-in is refused (1.3m)
+QB | QB-04-saved | saved: true, took 3 s
+  ✓  11 [chromium] › tests/questions.spec.ts:1156:5 › QB-04: a question without a vignette is allowed (58.4s)
+QB | QB-05a | message: ["Please Select One Correct Answer","Please select one correct answer"]
+  ✓  12 [chromium] › tests/questions.spec.ts:1170:5 › QB-05a: no correct answer chosen is refused (1.0m)
+QB | QB-05b | message: ["Explanation & References Is Required","Explanation & References is required"]
+  ✓  13 [chromium] › tests/questions.spec.ts:1178:5 › QB-05b: no explanation is refused (1.0m)
+QB | QB-05c | message: ["Please Fix The Highlighted Field Before Continuing.","Please enter text for all options and select one correct answer"]
+QB | QB-05c | message: Please Fix The Highlighted Field Before Continuing. | Please enter text for all options and select one correct answer
+  ✓  14 [chromium] › tests/questions.spec.ts:1186:5 › QB-05c: the correct answer is an empty option is refused (1.0m)
+QB | QB-05d | message: ["Please Fix The Highlighted Field Before Continuing.","Please enter text for all options and select one correct answer"]
+QB | QB-05d | message: Please Fix The Highlighted Field Before Continuing. | Please enter text for all options and select one correct answer
+  ✓  15 [chromium] › tests/questions.spec.ts:1202:5 › QB-05d: fewer than four filled options is refused (the form always has four boxes) (1.0m)
+QB | QB-05e | message: ["Duplicate Options Are Not Allowed","Duplicate options are not allowed","Please enter text for all options and select one correct answer"]
+QB | QB-05e | message: Duplicate Options Are Not Allowed | Duplicate options are not allowed | Please enter text for all options and select one correct answer
+  ✓  16 [chromium] › tests/questions.spec.ts:1217:5 › QB-05e: blank options (spaces only) are refused (1.0m)
+NOTE | the faculty session was lost (the site sent the test to the login page): logging in again (time 1)
+QB | QB-05f | message: ["Duplicate Options Are Not Allowed"]
+QB | QB-05f | message: Duplicate Options Are Not Allowed
+  ✓  17 [chromium] › tests/questions.spec.ts:1229:5 › QB-05f: two options with the same text are refused (1.1m)
+QB | QB-05g-first | saved: true, took 4 s
+QB | QB-05g-second | message: ["Saving...","Question Added Successfully","Question Feedback"]
+QB | QB-05g | second question with the same lead-in: saved true | message: Saving... | Question Added Successfully | Question Feedback
+NOTE | FINDING (suggestion): Add Question saves a second question with exactly the same lead-in, while Bulk Add refuses such a row as 'Duplicate (already exists)'
+QB | QB-05g-delete-1 | delete question: "Delete Question Are you sure you want to delete this Question? This action cannot be undone. Delete"
+QB | QB-05g-delete-1 | message: ["Deleting...","Question Deleted Successfully","5 Questions","5","1–5 of 5"]
+QB | QB-05g-delete-2 | delete question: "Delete Question Are you sure you want to delete this Question? This action cannot be undone. Delete"
+QB | QB-05g-delete-2 | message: ["Deleting...","Question Deleted Successfully","4 Questions","4","1–4 of 4"]
+  ✓  18 [chromium] › tests/questions.spec.ts:1244:5 › QB-05g (extra test): the same lead-in twice (Bulk Add refuses a repeated lead-in; what does Add Question do?) (1.7m)
+QB | QB-06 | option boxes: started with 4, the most I could reach: 6
+QB | QB-06 | letters on the form: ["A","B","C","D","E","F"]
+QB | QB-06 | buttons around option A: 4
+QB | QB-06 | buttons around the last option: 1
+QB | QB-06 | last option button 1: <button class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorError MuiIconButton-sizeSmall css-1j4w641" tabindex="0" type="button"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeSmall css-1cnebor" focusable="false" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 9v10H8V9zm-1.5-6h-5l-1
+NOTE | the delete symbol of an added option has NO accessible name (an icon without a label)
+QB | QB-06 | after pressing it: 5 boxes (was 6)
+QB | QB-06-five-saved | saved: true, took 4 s
+  ✓  19 [chromium] › tests/questions.spec.ts:1282:5 › QB-06: add options (how many?) and remove the added ones (59.4s)
+QB | QB-07 | start: Upload (0/2) | accept: image/*,video/*
+QB | QB-07 | after 1 picture: Upload (1/2)
+QB | QB-07 | after a 2nd picture: Upload (2/2)
+QB | QB-07-third | message: []
+QB | QB-07 | after a 3rd picture: Upload (2/2) | message: 
+NOTE | FINDING (suggestion): a third file is ignored and the site says nothing (no message that only 2 are allowed)
+QB | QB-07-25mb | message: ["\"Qa_qb_25mb.P...Png\" Exceeds 20MB Limit."]
+QB | QB-07 | 25 MB picture: Upload (0/2) | message: "Qa_qb_25mb.P...Png" Exceeds 20MB Limit.
+QB | QB-07-txt | message: ["Upload (1/2)","Unsupported","test-wrong-t...txt"]
+QB | QB-07 | text file: Upload (1/2) | message: Upload (1/2) | Unsupported | test-wrong-t...txt
+NOTE | FINDING (suggestion): a .txt file is listed as "Unsupported" but it still takes one of the 2 media slots (Upload (1/2))
+  ✓  20 [chromium] › tests/questions.spec.ts:1361:5 › QB-07: media upload (up to 2 files, 20 MB each, images or videos) (1.1m)
+QB | QB-07b | media area: Upload (1/2) Images/videos up to 20MB each. Unsupported test-wrong-t...txt Options Add Optio
+QB | QB-07b | message: ["Saving..."]
+QB | QB-07b | saved: true | message: Saving...
+NOTE | FINDING (question for the developer): the question was saved although one file in the list is marked 'Unsupported'; is that file kept or dropped?
+  ✓  21 [chromium] › tests/questions.spec.ts:1422:5 › QB-07b (extra test): a .txt file marked 'Unsupported' is not saved with the question (45.8s)
+QB | QB-08 | after 6 s new text: ["Question AI Feedback","qa_qb_aifeedback scenario","qa_qb_aifeedback","Cover Test","Inconsistent Option Lengths","one","two","three","four","Explanation & References:","qa_qb_aifeedback explanation"]
+  ✓  22 [chromium] › tests/questions.spec.ts:1444:5 › QB-08: AI Feedback gives feedback and the page keeps working (51.0s)
+QB | QB-09-update | message: ["Updating..."]
+QB | QB-09 | the edited name showed in the list (waited 22 s)
+QB | QB-09-delete | delete question: "Delete Question Are you sure you want to delete this Question? This action cannot be undone. Delete"
+QB | QB-09-delete | message: ["Deleting...","Question Deleted Successfully","5 Questions","5","1–5 of 5"]
+  ✓  23 [chromium] › tests/questions.spec.ts:1477:5 › QB-09: edit a question, then delete it (with a confirmation) (1.1m)
+QB | QB-09b-created | saved: true, took 3 s
+QB | QB-09b | question page: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/question-bank/6b114e12cf4c3940dba8d338
+QB | QB-09b | Actions menu: ["Add Tag\n\nCategorize this question","Edit Question\n\nChange vignette, lead-in or options"]
+QB | QB-09b | bookmark label: "Bookmark" -> "Remove bookmark"
+QB | QB-09b | manual review page: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/question-bank/6b114e12cf4c3940dba8d338/manual-review "PeerEd Dashboard Courses Banks Review Questions ENA OSCE Dr. Asad Manual Review (Bank) Watch Guide Prev Next Reset Save Review qa_qb_page scenario qa_qb_page Cover Test Inconsistent Lengths one two three four Explanation & References: qa_qb_page explanation Cognitive Level: C3 & Above Present Flaws 1 Spelling Error 2 Non Present Flaws 4 Absolute Clang Negative Pronoun Powered by RISETech | © 2026 All rights reserved."
+QB | QB-09b | Save Review disabled before a flaw is picked: true
+QB | QB-09b | after Next on the manual review page: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/question-bank/6b1149facf4c3940dba8d320/manual-review | changed: true
+  ✓  24 [chromium] › tests/questions.spec.ts:1532:5 › QB-09b (extra test): the question page (Bookmark, Add Tag, Prev / Next) and Manual Review (1.3m)
+QB | QB-10 | Download Template button visible: true
+QB | QB-10 | template download: BulkAddMcqsTemplate.xlsx
+QB | QB-10-csv-text | message: ["qa_bulk_text.csv","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_bulkt_01 question\tcharlie","2\tqa_qb_bulkt_02 question\tcharlie","3\tqa_qb_bulkt_03 question\tcharlie","Download All","Download Valid","Save Questions"]
+QB | QB-10-csv-text | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "qa_bulk_text.csv | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_bulkt_01 question\tcharlie | 2\tqa_qb_bulkt_02 question\tcharlie | 3\tqa_qb_bulkt_03 question\tcharlie | Download All | Download Valid | Save Questions"
+QB | QB-10-csv-text-save | message: ["Adding 0/3 To Question Bank...","Manual Review"]
+QB | QB-10-csv-text | confirmation "Questions Added Successfully": seen after 3 s
+QB | QB-10 | csv-text: valid 3, invalid 0, saved true, bank 6 -> 9
+QB | QB-10-csv-letter | message: ["2 minutes ago","qa_bulk_letter.csv","Valid (0)","Invalid (3)","No valid Questions found","Download All","Save Question"]
+QB | QB-10-csv-letter | buttons: (no name) | Valid (0) | Invalid (3) | Download All | Save Question (DISABLED) | valid 0, invalid 3; message: "2 minutes ago | qa_bulk_letter.csv | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"
+QB | QB-10-csv-letter | Invalid tab: "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_bulkl_01 question C Correct answer not found in options 2 qa_qb_bulkl_02 question C Correct answer not found in options 3 qa_qb_bulkl_03 question C Correct answer not found in options Download All Download Invalid Save Question"
+QB | QB-10-csv-letter | "Save Question" is not available (disabled or missing)
+QB | QB-10 | csv-letter: valid 0, invalid 3, saved false, bank 9 -> 9
+NOTE | Bulk Add: the Correct column is accepted as the option TEXT
+QB | QB-10-xlsx | message: ["qa_bulk.xlsx","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_bulkx_01 question\tcharlie","2\tqa_qb_bulkx_02 question\tcharlie","3\tqa_qb_bulkx_03 question\tcharlie","Download All","Download Valid","Save Questions"]
+QB | QB-10-xlsx | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "qa_bulk.xlsx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_bulkx_01 question\tcharlie | 2\tqa_qb_bulkx_02 question\tcharlie | 3\tqa_qb_bulkx_03 question\tcharlie | Download All | Download Valid | Save Questions"
+QB | QB-10-xlsx-save | message: ["Adding 0/3 To Question Bank...","Manual Review","Adding 1/3 To Question Bank...","qa_qb_bulkx_01 question","-","just now","1–10 of 10"]
+QB | QB-10-xlsx | confirmation "Questions Added Successfully": seen after 2 s
+QB | QB-10 | xlsx: valid 3, invalid 0, saved true, bank 9 -> 12
+QB | QB-10-05_valid_docx_made_in_word_3_questions.docx | the window before a file is chosen: "Bulk Add Questions Drop your file here, or browse Supports .xlsx, .xls, .csv, .docx · Max 10MB Need a starting point? Download the template with required columns pre-filled. Download Template REQUIRED COLUMNS (XLSX / CSV) Lead Correct A – D E, F (optional) WORD (.DOCX) FORMAT Numbered questions (1. 2. 3.) with lettered options (A. B. C.). Mark the correct answer in red."
+QB | QB-10-05_valid_docx_made_in_word_3_questions.docx | message: ["2 minutes ago","6 minutes ago","05_valid_docx_made_in_word_3_questions.docx","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_word_1 Which of these is a fruit?\tapple","2\tqa_qb_word_2 Which of these is a colour?\tblue","3\tqa_qb_word_3 Which of these is an animal?\thorse","Download All"]
+QB | QB-10-05_valid_docx_made_in_word_3_questions.docx | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "2 minutes ago | 6 minutes ago | 05_valid_docx_made_in_word_3_questions.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_word_1 Which of these is a fruit?\tapple | 2\tqa_qb_word_2 Which of these is a colour?\tblue | 3\tqa_qb_word_3 Which of these is an animal?\thorse | Download All"
+QB | QB-10-05_valid_docx_made_in_word_3_questions.docx-save | message: ["Adding 0/3 To Question Bank...","17 minutes ago","21 minutes ago","Manual Review","Questions Added Successfully","15 Questions","0–0 of 0"]
+QB | QB-10-05_valid_docx_made_in_word_3_questions.docx | confirmation "Questions Added Successfully": seen after 0 s
+QB | QB-10 | 05_valid_docx_made_in_word_3_questions.docx (made in real Word (numbered list, options nested, answer in red)): valid 3, invalid 0, saved true, bank 12 -> 15; message "2 minutes ago | 6 minutes ago | 05_valid_docx_made_in_word_3_questions.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_word_1 Which of these is a fruit?\tapple | 2\tqa_qb_word_2 Which of these is a colour?\tblue | 3\tqa_qb_word_3 Which of these is an animal?\thorse | Download All"
+QB | QB-10-30_docx_typed_numbers_made_by_script.docx | message: ["No Questions Found In The Document.","30_docx_typed_numbers_made_by_script.docx"]
+QB | QB-10-30_docx_typed_numbers_made_by_script.docx | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "No Questions Found In The Document. | 30_docx_typed_numbers_made_by_script.docx"
+QB | QB-10-30_docx_typed_numbers_made_by_script.docx | "Save Question" is not available (disabled or missing)
+QB | QB-10 | 30_docx_typed_numbers_made_by_script.docx (numbers typed by hand (1. 2. 3.), options not nested): valid null, invalid null, saved false, bank 15 -> 15; message "No Questions Found In The Document. | 30_docx_typed_numbers_made_by_script.docx"
+QB | QB-10-34_docx_5_questions_one_not_indented.docx | message: ["9 minutes ago","18 minutes ago","22 minutes ago","34_docx_5_questions_one_not_indented.docx","Valid (4)","Invalid (0)","#\tLead\tCorrect","1\tQa_1: Which one is the colour?\tgreen","2\tQa_2 which one is the fruit?\tpineapple","3\tQa_4 Which is the corret answer?\t3"]
+QB | QB-10-34_docx_5_questions_one_not_indented.docx | buttons: (no name) | Valid (4) | Invalid (0) | Download All | Download Valid | Save Questions | valid 4, invalid 0; message: "9 minutes ago | 18 minutes ago | 22 minutes ago | 34_docx_5_questions_one_not_indented.docx | Valid (4) | Invalid (0) | #\tLead\tCorrect | 1\tQa_1: Which one is the colour?\tgreen | 2\tQa_2 which one is the fruit?\tpineapple | 3\tQa_4 Which is the corret answer?\t3"
+QB | QB-10-34_docx_5_questions_one_not_indented.docx | "Save Question" is not available (disabled or missing)
+QB | QB-10 | 34_docx_5_questions_one_not_indented.docx (5 questions, question 3 not built as a list): valid 4, invalid 0, saved false, bank 15 -> 15; message "9 minutes ago | 18 minutes ago | 22 minutes ago | 34_docx_5_questions_one_not_indented.docx | Valid (4) | Invalid (0) | #\tLead\tCorrect | 1\tQa_1: Which one is the colour?\tgreen | 2\tQa_2 which one is the fruit?\tpineapple | 3\tQa_4 Which is the corret answer?\t3"
+  ✘  25 [chromium] › tests/questions.spec.ts:1603:5 › QB-10: Bulk Add with a valid .csv, .xlsx and .docx file (4.3m)
+QB | QB-11-qa_bulk_bad_rows.csv | message: ["10 minutes ago","qa_bulk_bad_rows.csv","Valid (1)","Invalid (3)","#\tLead\tCorrect","1\tqa_qb_bad_ok question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11-qa_bulk_bad_rows.csv | buttons: (no name) | Valid (1) | Invalid (3) | Download All | Download Valid | Save Question | valid 1, invalid 3; message: "10 minutes ago | qa_bulk_bad_rows.csv | Valid (1) | Invalid (3) | #\tLead\tCorrect | 1\tqa_qb_bad_ok question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11-qa_bulk_bad_rows.csv | Invalid tab: "Bulk Add Questions Valid (1) Invalid (3) # Lead Correct Errors 1 charlie Missing lead 2 qa_qb_bad_nocorrect question nothing like an option Correct answer not found in options 3 qa_qb_bad_oneopt question At least 4 options required Missing correct Download All Download Invalid Save Question"
+QB | QB-11-qa_bulk_bad_rows.csv-save | message: ["Adding 0/1 To Question Bank...","Manual Review","Questions Added Successfully","Adding 1/1 To Question Bank...","16 Questions","0–0 of 0"]
+QB | QB-11-qa_bulk_bad_rows.csv | confirmation "Questions Added Successfully": seen after 0 s
+QB | QB-11 | 1 good row, 3 bad rows reported: valid 1, invalid 3, added 1; message "10 minutes ago | qa_bulk_bad_rows.csv | Valid (1) | Invalid (3) | #\tLead\tCorrect | 1\tqa_qb_bad_ok question\tcharlie | Download All | Download Valid | Save Question"; window ""
+QB | QB-11-qa_bulk_no_explanation.csv | message: ["qa_bulk_no_explanation.csv","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_noexpl question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11-qa_bulk_no_explanation.csv | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "qa_bulk_no_explanation.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_noexpl question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11-qa_bulk_no_explanation.csv-save | message: ["Adding 0/1 To Question Bank...","5 minutes ago","9 minutes ago","Manual Review","Questions Added Successfully","17 Questions","0–0 of 0"]
+QB | QB-11-qa_bulk_no_explanation.csv | confirmation "Questions Added Successfully": seen after 0 s
+QB | QB-11 | a row without the explanation (required in Add Question): valid 1, invalid 0, added 1; message "qa_bulk_no_explanation.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_noexpl question\tcharlie | Download All | Download Valid | Save Question"; window ""
+QB | QB-11-qa_bulk_missing_column.csv | message: ["Missing Columns: Correct","qa_bulk_missing_column.csv"]
+QB | QB-11-qa_bulk_missing_column.csv | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "Missing Columns: Correct | qa_bulk_missing_column.csv"
+QB | QB-11-qa_bulk_missing_column.csv | "Save Question" is not available (disabled or missing)
+QB | QB-11 | the column Correct is missing: valid null, invalid null, added 0; message "Missing Columns: Correct | qa_bulk_missing_column.csv"; window "Bulk Add Questions Drop your file here, or browse Supports .xlsx, .xls, .csv, .docx · Max 10MB qa_bulk_missing_column.csv Need a starting point? Download the template with required columns pre-filled. Download Template REQUIRED COLUMNS (XLSX / CSV) Lead Correct A – D E, F (optional) WORD (.DOCX) FOR"
+QB | QB-11-qa_bulk_empty.csv | message: ["No Data Found In The File.","12 minutes ago","qa_bulk_empty.csv"]
+QB | QB-11-qa_bulk_empty.csv | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "No Data Found In The File. | 12 minutes ago | qa_bulk_empty.csv"
+QB | QB-11-qa_bulk_empty.csv | "Save Question" is not available (disabled or missing)
+QB | QB-11 | empty file: valid null, invalid null, added 0; message "No Data Found In The File. | 12 minutes ago | qa_bulk_empty.csv"; window "Bulk Add Questions Drop your file here, or browse Supports .xlsx, .xls, .csv, .docx · Max 10MB qa_bulk_empty.csv Need a starting point? Download the template with required columns pre-filled. Download Template REQUIRED COLUMNS (XLSX / CSV) Lead Correct A – D E, F (optional) WORD (.DOCX) FORMAT Numbe"
+QB | QB-11-qa_bulk_headers_only.csv | message: ["No Data Found In The File.","qa_bulk_headers_only.csv"]
+QB | QB-11-qa_bulk_headers_only.csv | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "No Data Found In The File. | qa_bulk_headers_only.csv"
+QB | QB-11-qa_bulk_headers_only.csv | "Save Question" is not available (disabled or missing)
+QB | QB-11 | headers only: valid null, invalid null, added 0; message "No Data Found In The File. | qa_bulk_headers_only.csv"; window "Bulk Add Questions Drop your file here, or browse Supports .xlsx, .xls, .csv, .docx · Max 10MB qa_bulk_headers_only.csv Need a starting point? Download the template with required columns pre-filled. Download Template REQUIRED COLUMNS (XLSX / CSV) Lead Correct A – D E, F (optional) WORD (.DOCX) FORMA"
+QB | QB-11-qa_bulk_wrong_type.txt | message: ["Invalid File Type."]
+QB | QB-11-qa_bulk_wrong_type.txt | buttons: (no name) | Download Template | valid null, invalid null; message: "Invalid File Type."
+QB | QB-11-qa_bulk_wrong_type.txt | "Save Question" is not available (disabled or missing)
+QB | QB-11 | wrong type (.txt): valid null, invalid null, added 0; message "Invalid File Type."; window "Bulk Add Questions Drop your file here, or browse Supports .xlsx, .xls, .csv, .docx · Max 10MB Need a starting point? Download the template with required columns pre-filled. Download Template REQUIRED COLUMNS (XLSX / CSV) Lead Correct A – D E, F (optional) WORD (.DOCX) FORMAT Numbered questions (1. "
+  ✘  26 [chromium] › tests/questions.spec.ts:1744:5 › QB-11: Bulk Add with bad rows, a missing column, an empty file, headers only, a wrong type (4.1m)
+NOTE | the faculty session was lost (the site sent the test to the login page): logging in again (time 1)
+QB | QB-11b-01 | message: ["01_valid_csv_all_columns.csv","Valid (4)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_c1 Which of these is a fruit?\tapple","2\tqa_qb_c2 Which of these is a colour?\tred","3\tqa_qb_c3 Which of these is an animal?\thorse","4\tqa_qb_c4 Which of these is a planet?\tEarth","Download All","Download Valid"]
+QB | QB-11b-01 | buttons: (no name) | Valid (4) | Invalid (0) | Download All | Download Valid | Save Questions | valid 4, invalid 0; message: "01_valid_csv_all_columns.csv | Valid (4) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_c1 Which of these is a fruit?\tapple | 2\tqa_qb_c2 Which of these is a colour?\tred | 3\tqa_qb_c3 Which of these is an animal?\thorse | 4\tqa_qb_c4 Which of these is a planet?\tEarth | Download All | Download Valid"
+QB | QB-11b-01 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 01_valid_csv_all_columns.csv: valid 4, invalid 0; message "01_valid_csv_all_columns.csv | Valid (4) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_c1 Which of these is a fruit?\tapple | 2\tqa_qb_c2 Which of these is a colour?\tred | 3\tqa_qb_c3 Which of these is an animal?\thorse | 4\tqa_qb_c4 Which of these is a planet?\tEarth | Download All | Download Valid"; reasons ""
+QB | QB-11b-03 | message: ["03_valid_xlsx_template_5_questions.xlsx","Valid (5)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_x1 Which of these is a fruit?\tapple","2\tqa_qb_x2 Which of these is a colour?\tred","3\tqa_qb_x3 Which of these is an animal?\thorse","4\tqa_qb_x4 Which of these is a planet?\tEarth","5\tqa_qb_x5 Which option is correct?\tA & B","Download All"]
+QB | QB-11b-03 | buttons: (no name) | Valid (5) | Invalid (0) | Download All | Download Valid | Save Questions | valid 5, invalid 0; message: "03_valid_xlsx_template_5_questions.xlsx | Valid (5) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_x1 Which of these is a fruit?\tapple | 2\tqa_qb_x2 Which of these is a colour?\tred | 3\tqa_qb_x3 Which of these is an animal?\thorse | 4\tqa_qb_x4 Which of these is a planet?\tEarth | 5\tqa_qb_x5 Which option is correct?\tA & B | Download All"
+QB | QB-11b-03 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 03_valid_xlsx_template_5_questions.xlsx: valid 5, invalid 0; message "03_valid_xlsx_template_5_questions.xlsx | Valid (5) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_x1 Which of these is a fruit?\tapple | 2\tqa_qb_x2 Which of these is a colour?\tred | 3\tqa_qb_x3 Which of these is an animal?\thorse | 4\tqa_qb_x4 Which of these is a planet?\tEarth | 5\tqa_qb_x5 Which option is correct?\tA & B | Download All"; reasons ""
+QB | QB-11b-04 | message: ["04_valid_xls_old_excel_format.xls","Valid (5)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_x1 Which of these is a fruit?\tapple","2\tqa_qb_x2 Which of these is a colour?\tred","3\tqa_qb_x3 Which of these is an animal?\thorse","4\tqa_qb_x4 Which of these is a planet?\tEarth","5\tqa_qb_x5 Which option is correct?\tA & B","Download All"]
+QB | QB-11b-04 | buttons: (no name) | Valid (5) | Invalid (0) | Download All | Download Valid | Save Questions | valid 5, invalid 0; message: "04_valid_xls_old_excel_format.xls | Valid (5) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_x1 Which of these is a fruit?\tapple | 2\tqa_qb_x2 Which of these is a colour?\tred | 3\tqa_qb_x3 Which of these is an animal?\thorse | 4\tqa_qb_x4 Which of these is a planet?\tEarth | 5\tqa_qb_x5 Which option is correct?\tA & B | Download All"
+QB | QB-11b-04 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 04_valid_xls_old_excel_format.xls: valid 5, invalid 0; message "04_valid_xls_old_excel_format.xls | Valid (5) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_x1 Which of these is a fruit?\tapple | 2\tqa_qb_x2 Which of these is a colour?\tred | 3\tqa_qb_x3 Which of these is an animal?\thorse | 4\tqa_qb_x4 Which of these is a planet?\tEarth | 5\tqa_qb_x5 Which option is correct?\tA & B | Download All"; reasons ""
+QB | QB-11b-10 | message: ["10_csv_letter_in_correct.csv","Valid (0)","Invalid (1)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-10 | buttons: (no name) | Valid (0) | Invalid (1) | Download All | Save Question (DISABLED) | valid 0, invalid 1; message: "10_csv_letter_in_correct.csv | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-10 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_l1 question C Correct answer not found in options Download All Download Invalid Save Question"
+QB | QB-11b-10 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 10_csv_letter_in_correct.csv: valid 0, invalid 1; message "10_csv_letter_in_correct.csv | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_l1 question C Correct answer not found in options Download All Download Invalid Save Question"
+QB | QB-11b-11 | message: ["11_csv_one_good_three_bad_rows.csv","Valid (1)","Invalid (3)","#\tLead\tCorrect","1\tqa_qb_ok question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11b-11 | buttons: (no name) | Valid (1) | Invalid (3) | Download All | Download Valid | Save Question | valid 1, invalid 3; message: "11_csv_one_good_three_bad_rows.csv | Valid (1) | Invalid (3) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11b-11 | Invalid tab: "Bulk Add Questions Valid (1) Invalid (3) # Lead Correct Errors 1 charlie Missing lead 2 qa_qb_nocorrect question nothing like an option Correct answer not found in options 3 qa_qb_oneopt question only one At least 4 options required Download All Download Invalid Save Question"
+QB | QB-11b-11 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 11_csv_one_good_three_bad_rows.csv: valid 1, invalid 3; message "11_csv_one_good_three_bad_rows.csv | Valid (1) | Invalid (3) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"; reasons "Bulk Add Questions Valid (1) Invalid (3) # Lead Correct Errors 1 charlie Missing lead 2 qa_qb_nocorrect question nothing like an option Correct answer not found in options 3 qa_qb_oneopt question only one At least 4 options required Download All Download Invalid Save Question"
+QB | QB-11b-13 | message: ["Missing Columns: Correct","13_csv_missing_correct_column.csv"]
+QB | QB-11b-13 | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "Missing Columns: Correct | 13_csv_missing_correct_column.csv"
+QB | QB-11b-13 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 13_csv_missing_correct_column.csv: valid null, invalid null; message "Missing Columns: Correct | 13_csv_missing_correct_column.csv"; reasons ""
+QB | QB-11b-14 | message: ["No Data Found In The File.","14_csv_headers_only.csv"]
+QB | QB-11b-14 | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "No Data Found In The File. | 14_csv_headers_only.csv"
+QB | QB-11b-14 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 14_csv_headers_only.csv: valid null, invalid null; message "No Data Found In The File. | 14_csv_headers_only.csv"; reasons ""
+QB | QB-11b-15 | message: ["No Data Found In The File.","15_csv_empty_zero_bytes.csv"]
+QB | QB-11b-15 | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "No Data Found In The File. | 15_csv_empty_zero_bytes.csv"
+QB | QB-11b-15 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 15_csv_empty_zero_bytes.csv: valid null, invalid null; message "No Data Found In The File. | 15_csv_empty_zero_bytes.csv"; reasons ""
+QB | QB-11b-16 | message: ["Invalid File Type."]
+QB | QB-11b-16 | buttons: (no name) | Download Template | valid null, invalid null; message: "Invalid File Type."
+QB | QB-11b-16 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 16_wrong_type.txt: valid null, invalid null; message "Invalid File Type."; reasons ""
+QB | QB-11b-17 | message: ["17_csv_two_options_with_same_text.csv","12 minutes ago","16 minutes ago","Valid (0)","Invalid (1)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-17 | buttons: (no name) | Valid (0) | Invalid (1) | Download All | Save Question (DISABLED) | valid 0, invalid 1; message: "17_csv_two_options_with_same_text.csv | 12 minutes ago | 16 minutes ago | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-17 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_dup question alpha Duplicate options found Download All Download Invalid Save Question"
+QB | QB-11b-17 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 17_csv_two_options_with_same_text.csv: valid 0, invalid 1; message "17_csv_two_options_with_same_text.csv | 12 minutes ago | 16 minutes ago | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_dup question alpha Duplicate options found Download All Download Invalid Save Question"
+QB | QB-11b-18 | message: ["8 minutes ago","18_csv_same_question_twice.csv","Valid (1)","Invalid (1)","#\tLead\tCorrect","1\tqa_qb_ok question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11b-18 | buttons: (no name) | Valid (1) | Invalid (1) | Download All | Download Valid | Save Question | valid 1, invalid 1; message: "8 minutes ago | 18_csv_same_question_twice.csv | Valid (1) | Invalid (1) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11b-18 | Invalid tab: "Bulk Add Questions Valid (1) Invalid (1) # Lead Correct Errors 1 qa_qb_ok question charlie Duplicate (repeated in file) Download All Download Invalid Save Question"
+QB | QB-11b-18 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 18_csv_same_question_twice.csv: valid 1, invalid 1; message "8 minutes ago | 18_csv_same_question_twice.csv | Valid (1) | Invalid (1) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"; reasons "Bulk Add Questions Valid (1) Invalid (1) # Lead Correct Errors 1 qa_qb_ok question charlie Duplicate (repeated in file) Download All Download Invalid Save Question"
+QB | QB-11b-19 | message: ["19_csv_text_over_the_limits.csv","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_long xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\toooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo","Download All","Download Valid","Save Question"]
+QB | QB-11b-19 | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "19_csv_text_over_the_limits.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_long xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\toooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo | Download All | Download Valid | Save Question"
+QB | QB-11b-19 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 19_csv_text_over_the_limits.csv: valid 1, invalid 0; message "19_csv_text_over_the_limits.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_long xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\toooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo | Download All | Download Valid | Save Question"; reasons ""
+NOTE | FINDING (suggestion): Bulk Add accepts a lead-in of 220, a vignette of 700, an explanation of 1100 and an option of 90 characters; the Add Question form stops at 200 / 650 / 1000 / 80
+QB | QB-11b-20 | message: ["20_csv_special_characters.csv","19 minutes ago","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_quote \"double\" and, comma Ø Ø³ÙØ§Ù Ú©ÛØ§ ÛÛØ ð\tcafÃ©","Download All","Download Valid","Save Question"]
+QB | QB-11b-20 | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "20_csv_special_characters.csv | 19 minutes ago | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_quote \"double\" and, comma Ø Ø³ÙØ§Ù Ú©ÛØ§ ÛÛØ ð\tcafÃ© | Download All | Download Valid | Save Question"
+QB | QB-11b-20 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 20_csv_special_characters.csv: valid 1, invalid 0; message "20_csv_special_characters.csv | 19 minutes ago | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_quote \"double\" and, comma Ø Ø³ÙØ§Ù Ú©ÛØ§ ÛÛØ ð\tcafÃ© | Download All | Download Valid | Save Question"; reasons ""
+QB | QB-11b-22 | message: ["22_csv_lowercase_headers.csv","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_ok question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11b-22 | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "22_csv_lowercase_headers.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11b-22 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 22_csv_lowercase_headers.csv: valid 1, invalid 0; message "22_csv_lowercase_headers.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"; reasons ""
+QB | QB-11b-23 | message: ["23_csv_extra_unknown_column.csv","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_ok question\tcharlie","Download All","Download Valid","Save Question"]
+QB | QB-11b-23 | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "23_csv_extra_unknown_column.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"
+QB | QB-11b-23 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 23_csv_extra_unknown_column.csv: valid 1, invalid 0; message "23_csv_extra_unknown_column.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_ok question\tcharlie | Download All | Download Valid | Save Question"; reasons ""
+QB | QB-11b-24 | message: ["24_csv_correct_differs_by_case_and_spaces.csv","Valid (0)","Invalid (1)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-24 | buttons: (no name) | Valid (0) | Invalid (1) | Download All | Save Question (DISABLED) | valid 0, invalid 1; message: "24_csv_correct_differs_by_case_and_spaces.csv | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-24 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_case question CHARLIE Correct answer not found in options Download All Download Invalid Save Question"
+QB | QB-11b-24 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 24_csv_correct_differs_by_case_and_spaces.csv: valid 0, invalid 1; message "24_csv_correct_differs_by_case_and_spaces.csv | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_case question CHARLIE Correct answer not found in options Download All Download Invalid Save Question"
+NOTE | observation: Correct must match the option letter for letter (capital letters count); spaces around the text are ignored
+QB | QB-11b-26 | message: ["26_csv_201_rows_over_the_200_limit.csv","Too Many Questions (Max 200 Per Upload). Please Split The File."]
+QB | QB-11b-26 | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "26_csv_201_rows_over_the_200_limit.csv | Too Many Questions (Max 200 Per Upload). Please Split The File."
+QB | QB-11b-26 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 26_csv_201_rows_over_the_200_limit.csv: valid null, invalid null; message "26_csv_201_rows_over_the_200_limit.csv | Too Many Questions (Max 200 Per Upload). Please Split The File."; reasons ""
+QB | QB-11b-27 | message: ["15 minutes ago","19 minutes ago","27_csv_six_options_a_to_f.csv","Valid (1)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_six question\techo","Download All","Download Valid","Save Question"]
+QB | QB-11b-27 | buttons: (no name) | Valid (1) | Invalid (0) | Download All | Download Valid | Save Question | valid 1, invalid 0; message: "15 minutes ago | 19 minutes ago | 27_csv_six_options_a_to_f.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_six question\techo | Download All | Download Valid | Save Question"
+QB | QB-11b-27 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 27_csv_six_options_a_to_f.csv: valid 1, invalid 0; message "15 minutes ago | 19 minutes ago | 27_csv_six_options_a_to_f.csv | Valid (1) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_six question\techo | Download All | Download Valid | Save Question"; reasons ""
+QB | QB-11b-28 | message: ["11 minutes ago","28_csv_only_three_options.csv","14 minutes ago","Valid (0)","Invalid (1)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-28 | buttons: (no name) | Valid (0) | Invalid (1) | Download All | Save Question (DISABLED) | valid 0, invalid 1; message: "11 minutes ago | 28_csv_only_three_options.csv | 14 minutes ago | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-28 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_three question charlie At least 4 options required Download All Download Invalid Save Question"
+QB | QB-11b-28 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 28_csv_only_three_options.csv: valid 0, invalid 1; message "11 minutes ago | 28_csv_only_three_options.csv | 14 minutes ago | Valid (0) | Invalid (1) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (1) # Lead Correct Errors 1 qa_qb_three question charlie At least 4 options required Download All Download Invalid Save Question"
+QB | QB-11b-31 | message: ["31_docx_flat_options_not_nested.docx","Valid (0)","Invalid (2)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-31 | buttons: (no name) | Valid (0) | Invalid (2) | Download All | Save Question (DISABLED) | valid 0, invalid 2; message: "31_docx_flat_options_not_nested.docx | Valid (0) | Invalid (2) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-31 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (2) # Lead Correct Errors 1 qa_qb_word_1 which is a fruit? Missing correct 2 qa_qb_word_2 which is a colour? Missing correct Download All Download Invalid Save Question"
+QB | QB-11b-31 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 31_docx_flat_options_not_nested.docx: valid 0, invalid 2; message "31_docx_flat_options_not_nested.docx | Valid (0) | Invalid (2) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (2) # Lead Correct Errors 1 qa_qb_word_1 which is a fruit? Missing correct 2 qa_qb_word_2 which is a colour? Missing correct Download All Download Invalid Save Question"
+QB | QB-11b-32 | message: ["22 minutes ago","32_docx_no_red_answer.docx","Valid (0)","Invalid (3)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-32 | buttons: (no name) | Valid (0) | Invalid (3) | Download All | Save Question (DISABLED) | valid 0, invalid 3; message: "22 minutes ago | 32_docx_no_red_answer.docx | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-32 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_word_1 Which of these is a fruit? Missing correct Duplicate (already exists) 2 qa_qb_word_2 Which of these is a colour? Missing correct Duplicate (already exists) 3 qa_qb_word_3 Which of these is an animal? Missing correct Duplicate (already exists) Download All Download Invalid Save Question"
+QB | QB-11b-32 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 32_docx_no_red_answer.docx: valid 0, invalid 3; message "22 minutes ago | 32_docx_no_red_answer.docx | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_word_1 Which of these is a fruit? Missing correct Duplicate (already exists) 2 qa_qb_word_2 Which of these is a colour? Missing correct Duplicate (already exists) 3 qa_qb_word_3 Which of these is an animal? Missing correct Duplic"
+QB | QB-11b-33 | message: ["33_docx_two_red_answers_in_one_question.docx","Valid (0)","Invalid (3)","No valid Questions found","Download All","Save Question"]
+QB | QB-11b-33 | buttons: (no name) | Valid (0) | Invalid (3) | Download All | Save Question (DISABLED) | valid 0, invalid 3; message: "33_docx_two_red_answers_in_one_question.docx | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"
+QB | QB-11b-33 | Invalid tab: "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_word_1 Which of these is a fruit? Missing correct Duplicate (already exists) 2 qa_qb_word_2 Which of these is a colour? blue Duplicate (already exists) 3 qa_qb_word_3 Which of these is an animal? horse Duplicate (already exists) Download All Download Invalid Save Question"
+QB | QB-11b-33 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 33_docx_two_red_answers_in_one_question.docx: valid 0, invalid 3; message "33_docx_two_red_answers_in_one_question.docx | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"; reasons "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_word_1 Which of these is a fruit? Missing correct Duplicate (already exists) 2 qa_qb_word_2 Which of these is a colour? blue Duplicate (already exists) 3 qa_qb_word_3 Which of these is an animal? horse Duplicate (already exists) "
+NOTE | FINDING (Low): a question with two red answers is listed Invalid with the reason 'Missing correct', which is the wrong reason (it has two correct answers)
+QB | QB-11b-35 | message: ["17 minutes ago","21 minutes ago","35_docx_answer_in_bold_not_red.docx","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_w1 which is a fruit?\tapple","2\tqa_qb_w2 which is a colour?\tred","3\tqa_qb_w3 which is an animal?\tcat","Download All"]
+QB | QB-11b-35 | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "17 minutes ago | 21 minutes ago | 35_docx_answer_in_bold_not_red.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All"
+QB | QB-11b-35 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 35_docx_answer_in_bold_not_red.docx: valid 3, invalid 0; message "17 minutes ago | 21 minutes ago | 35_docx_answer_in_bold_not_red.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All"; reasons ""
+NOTE | observation: a Word answer in BOLD is accepted as the correct answer (the window only talks about red)
+QB | QB-11b-36 | message: ["13 minutes ago","36_docx_answer_in_blue_not_red.docx","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_w1 which is a fruit?\tapple","2\tqa_qb_w2 which is a colour?\tred","3\tqa_qb_w3 which is an animal?\tcat","Download All","Download Valid"]
+QB | QB-11b-36 | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "13 minutes ago | 36_docx_answer_in_blue_not_red.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All | Download Valid"
+QB | QB-11b-36 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 36_docx_answer_in_blue_not_red.docx: valid 3, invalid 0; message "13 minutes ago | 36_docx_answer_in_blue_not_red.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All | Download Valid"; reasons ""
+NOTE | observation: a Word answer in BLUE is accepted as the correct answer (any colour except black and white works, not only red)
+QB | QB-11b-37 | message: ["37_docx_script_made_real_list_red_answer.docx","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_w1 which is a fruit?\tapple","2\tqa_qb_w2 which is a colour?\tred","3\tqa_qb_w3 which is an animal?\tcat","Download All","Download Valid","Save Questions"]
+QB | QB-11b-37 | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "37_docx_script_made_real_list_red_answer.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All | Download Valid | Save Questions"
+QB | QB-11b-37 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 37_docx_script_made_real_list_red_answer.docx: valid 3, invalid 0; message "37_docx_script_made_real_list_red_answer.docx | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_w1 which is a fruit?\tapple | 2\tqa_qb_w2 which is a colour?\tred | 3\tqa_qb_w3 which is an animal?\tcat | Download All | Download Valid | Save Questions"; reasons ""
+QB | QB-11b-21 | message: ["21_csv_over_10MB.csv"]
+QB | QB-11b-21 | buttons: (no name) | (no name) | Download Template | valid null, invalid null; message: "21_csv_over_10MB.csv"
+QB | QB-11b-21 | "Save Question" is not available (disabled or missing)
+QB | QB-11b | 21_csv_over_10MB.csv: valid null invalid null message "21_csv_over_10MB.csv"
+NOTE | 11.5 MB file (window says Max 10MB): valid null, invalid null, message "21_csv_over_10MB.csv"
+  ✘  27 [chromium] › tests/questions.spec.ts:1932:5 › QB-11b (extra test): every Bulk Add sample file, one by one (nothing is saved) (10.7m)
+QB | QB-11c-first | message: ["20 minutes ago","24 minutes ago","02_valid_csv_minimal_columns.csv","Valid (3)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_bulk_1 which is a fruit?\tapple","2\tqa_qb_bulk_2 which is a colour?\tred","3\tqa_qb_bulk_3 which is an animal?\tcat","Download All"]
+QB | QB-11c-first | buttons: (no name) | Valid (3) | Invalid (0) | Download All | Download Valid | Save Questions | valid 3, invalid 0; message: "20 minutes ago | 24 minutes ago | 02_valid_csv_minimal_columns.csv | Valid (3) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_bulk_1 which is a fruit?\tapple | 2\tqa_qb_bulk_2 which is a colour?\tred | 3\tqa_qb_bulk_3 which is an animal?\tcat | Download All"
+QB | QB-11c-first-save | message: ["Adding 0/3 To Question Bank...","Manual Review"]
+QB | QB-11c-first | confirmation "Questions Added Successfully": seen after 147 s
+QB | QB-11c | first upload: valid 3 bank 17 -> 20
+QB | QB-11c-second | message: ["23 minutes ago","02_valid_csv_minimal_columns.csv","Valid (0)","Invalid (3)","No valid Questions found","Download All","Save Question"]
+QB | QB-11c-second | buttons: (no name) | Valid (0) | Invalid (3) | Download All | Save Question (DISABLED) | valid 0, invalid 3; message: "23 minutes ago | 02_valid_csv_minimal_columns.csv | Valid (0) | Invalid (3) | No valid Questions found | Download All | Save Question"
+QB | QB-11c-second | Invalid tab: "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_bulk_1 which is a fruit? apple Duplicate (already exists) 2 qa_qb_bulk_2 which is a colour? red Duplicate (already exists) 3 qa_qb_bulk_3 which is an animal? cat Duplicate (already exists) Download All Download Invalid Save Question"
+QB | QB-11c-second | "Save Question" is not available (disabled or missing)
+QB | QB-11c | second upload: valid 0 invalid 3 | reasons "Bulk Add Questions Valid (0) Invalid (3) # Lead Correct Errors 1 qa_qb_bulk_1 which is a fruit? apple Duplicate (already exists) 2 qa_qb_bulk_2 which is a colour? red Duplicate (already exists) 3 qa_qb_bulk_3 which is an animal? cat Duplicate (already exists) Download All Download Invalid Save Quest"
+  ✓  28 [chromium] › tests/questions.spec.ts:2009:5 › QB-11c (extra test): the same file twice: the second time every lead-in is a duplicate (3.6m)
+NOTE | qa_qb_main was not in the bank: it is made again
+QB | QB-main-again | saved: true, took 15 s
+QB | QB-12 | message: ["Delete Question"]
+QB | QB-12 | file: qa_course_MCQs.xlsx 33188 bytes; bank holds 21
+QB | QB-12 | header: [null,"Q. No.","Cognition","Vignette","Lead","Explanation & References","Correct","A","B","C","D","E","Cover Test","Inconsistent Option Lengths","Spelling Error"]
+QB | QB-12 | rows in the file: 21
+  ✓  29 [chromium] › tests/questions.spec.ts:2042:5 › QB-12: Export Questions gives a file that matches the bank (1.2m)
+NOTE | the faculty session was lost (the site sent the test to the login page): logging in again (time 1)
+QB | QB-12b-saved | saved: true, took 3 s
+QB | QB-12b | header: [null,"Q. No.","Cognition","Vignette","Lead","Explanation & References","Correct","A","B","C","D","E","F","Cover Test","Inconsistent Option Lengths","Spelling Error"]
+QB | QB-12b | the row of the six-option question: [null,22,"C3 & Above","qa_qb_sixoptions scenario","qa_qb_sixoptions","qa_qb_sixoptions explanation","o6","o1","o2","o3","o4","o5","o6","True","False","qa_qb_sixoptions"]
+  ✓  30 [chromium] › tests/questions.spec.ts:2093:5 › QB-12b (extra test): a question with six options is exported with all six (59.1s)
+QB | QB-13-bulk12 | message: ["qa_bulk_page.csv","Valid (12)","Invalid (0)","#\tLead\tCorrect","1\tqa_qb_page_01 question\tcharlie","2\tqa_qb_page_02 question\tcharlie","3\tqa_qb_page_03 question\tcharlie","4\tqa_qb_page_04 question\tcharlie","5\tqa_qb_page_05 question\tcharlie","6\tqa_qb_page_06 question\tcharlie"]
+QB | QB-13-bulk12 | buttons: (no name) | Valid (12) | Invalid (0) | Download All | Download Valid | Save Questions | valid 12, invalid 0; message: "qa_bulk_page.csv | Valid (12) | Invalid (0) | #\tLead\tCorrect | 1\tqa_qb_page_01 question\tcharlie | 2\tqa_qb_page_02 question\tcharlie | 3\tqa_qb_page_03 question\tcharlie | 4\tqa_qb_page_04 question\tcharlie | 5\tqa_qb_page_05 question\tcharlie | 6\tqa_qb_page_06 question\tcharlie"
+QB | QB-13-bulk12-save | message: ["Adding 0/12 To Question Bank...","Manual Review","Adding 1/12 To Question Bank...","23","1–10 of 23"]
+QB | QB-13-bulk12 | confirmation "Questions Added Successfully": seen after 13 s
+QB | QB-13 | total now: 34 (was 22)
+QB | QB-13 | paging line: Rows per page: 10 1–10 of 34 Powered by RISETech | © 
+QB | QB-13 | rows on page 2: 10
+QB | QB-13 | search 'qa_qb_page_07' gave rows: 1
+QB | QB-13 | no match message: No Results Found For "Zzz_no_such_question_zzz" Powered by RISETech | © 2026
+QB | QB-13 | after Select all: 34 rows selected
+QB | QB-13 | Question header, click 1: arrow "descending" | rows A to Z: false, Z to A: true | first rows ["qa_qb_word_3 Which of these is an animal?","qa_qb_word_2 Which of these is a colour?","qa_qb_word_1 Which of these is a fruit?"]
+QB | QB-13 | Question header, click 2: arrow "none" | rows A to Z: false, Z to A: false | first rows ["qa_qb_page_01 question","qa_qb_noexpl question","qa_qb_bad_ok question"]
+QB | QB-13 | Question header, click 3: arrow "ascending" | rows A to Z: true, Z to A: false | first rows ["qa_qb_bad_ok question","qa_qb_bulk_1 which is a fruit?","qa_qb_bulk_2 which is a colour?"]
+  ✓  31 [chromium] › tests/questions.spec.ts:2139:5 › QB-13: search, select all, sorting and paging (1.5m)
+QB | QB-14 | list: 34 | course page: {"badge":34,"bankTile":34,"totalTile":34,"tabBadge":34} | dashboard Total MCQs: 308 (was 274)
+NOTE | the header badge reads "N Questions" also when N is 1 (wording)
+  ✓  32 [chromium] › tests/questions.spec.ts:2251:5 › QB-14: the counts agree (list, tab badge, header badge, overview tiles, dashboard) (18.9s)
+QB | QB-15 | saved: true, took 3 s
+QB | QB-15 | questions named qa_qb_doubleclick: 1 | total 35 (was 34)
+  ✓  33 [chromium] › tests/questions.spec.ts:2284:5 › QB-15 (extra test): a double-click on Save makes one question (1.2m)
+QB | junior-added | message: ["Updating...","Users Updated Successfully","3"]
+NOTE | the saved session of this user had expired: logging in again
+QB | QB-16 | the junior's address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee?tab=question-bank
+QB | QB-16 | the junior's Actions menu: [{"t":"Add QuestionWrite a new MCQ","d":false},{"t":"Bulk Add QuestionsUpload from Excel","d":false},{"t":"Export QuestionsAll questions","d":false}]
+QB | QB-16-junior-saved | saved: true, took 4 s
+QB | QB-16 | the faculty's rows, seen by the junior: {"rows":10,"manualReview":10,"edit":0,"delete":0}
+QB | QB-16 | his own question: {"manualReview":1,"edit":1,"delete":1,"editUsable":true,"deleteUsable":true}
+NOTE | junior faculty: on the faculty's questions he has Manual Review 10, Edit 0, Delete 0; on his own question {"manualReview":1,"edit":1,"delete":1,"editUsable":true,"deleteUsable":true}
+QB | QB-16 | tick-boxes seen by the junior: 0
+QB | junior-removed | message: ["Updating...","Users Updated Successfully"]
+  ✓  34 [chromium] › tests/questions.spec.ts:2315:5 › QB-16 (extra test): a junior faculty and the Question Bank (1.9m)
+QB | QB-16b | message: ["Updating...","Question Updated Successfully","Question Feedback"]
+QB | QB-16b | message: "Updating... | Question Updated Successfully | Question Feedback" | refused by the server: []
+NOTE | History: on 19 Nov 2026 this was a bug found by hand: the HOD was offered Edit/Delete on questions of other people and the server refused (403 'You can only change your own questions') while the screen only said 'something went wrong'. The developer fixed it the same day. This test is the retest.
+  ✓  35 [chromium] › tests/questions.spec.ts:2462:5 › QB-16b (extra test): the faculty can edit a question made by a junior faculty (retest of a fixed bug) (30.6s)
+QB | QB-16c | delete question: "Delete Question Are you sure you want to delete this Question? This action cannot be undone. Delete"
+QB | QB-16c | message: ["Deleting...","Question Deleted Successfully","35 Questions","35","No Results Found For \"Qa_qb_junior\""]
+QB | QB-16c | message: "Deleting... | Question Deleted Successfully | 35 Questions | 35 | No Results Found For \"Qa_qb_junior\""; refused: []; bank 36 -> 35
+NOTE | History: on 19 Nov 2026 this was a bug found by hand: the HOD was offered Edit/Delete on questions of other people and the server refused (403 'You can only change your own questions') while the screen only said 'something went wrong'. The developer fixed it the same day. This test is the retest.
+  ✓  36 [chromium] › tests/questions.spec.ts:2501:5 › QB-16c (extra test): the faculty can delete a question made by a junior faculty (retest of a fixed bug) (31.9s)
+QB | QB-17 | the Question Bank address: ended on https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/course-gate
+QB | QB-17 | the Add Question address: ended on https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/course-gate
+  ✓  37 [chromium] › tests/questions.spec.ts:2537:5 › QB-17 (extra test): a student has no access to the Question Bank (1.2m)
+QB | QB-99 | bank now 0 (start 0) | dashboard Total MCQs 274 (start 274)
+NOTE | only qa_qb_ questions were deleted
+  ✓  38 [chromium] › tests/questions.spec.ts:2578:5 › QB-99: delete everything the tests made; the numbers are back to the start (3.1m)
+
+
+  1) [chromium] › tests/questions.spec.ts:994:5 › QB-02b (extra test): plain options are sorted alphabetically and the correct answer stays on its text 
+
+    Error: plain options are no longer sorted alphabetically (the sorting stopped working)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Array [
+    +   "qa_qb_zebra",
+        "qa_qb_apple",
+    -   "qa_qb_cherry",
+        "qa_qb_mango",
+    -   "qa_qb_zebra",
+    +   "qa_qb_cherry",
+      ]
+
+      1053 |       "plain options are no longer sorted alphabetically (the sorting stopped working)",
+      1054 |     )
+    > 1055 |     .toEqual(sorted);
+           |      ^
+      1056 | });
+      1057 |
+      1058 | test("QB-02d (extra test): options that refer to other options (A & B, None of the above) keep their meaning", async ({
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1055:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/questions-QB-02b-extra-tes-c9cf5-ct-answer-stays-on-its-text-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/questions-QB-02b-extra-tes-c9cf5-ct-answer-stays-on-its-text-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/questions-QB-02b-extra-tes-c9cf5-ct-answer-stays-on-its-text-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/questions-QB-02b-extra-tes-c9cf5-ct-answer-stays-on-its-text-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/questions-QB-02b-extra-tes-c9cf5-ct-answer-stays-on-its-text-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/questions.spec.ts:1603:5 › QB-10: Bulk Add with a valid .csv, .xlsx and .docx file 
+
+    Error: Word file (numbers typed by hand (1. 2. 3.), options not nested): the file has 2 questions but the window accounts for 0 (valid null, invalid null); No Questions Found In The Document. | 30_docx_typed_numbers_made_by_script.docx
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      1737 |           `Word file (${c.what}): the file has ${c.total} questions but the window accounts for ${seen} (valid ${r.valid}, invalid ${r.invalid}); ${r.msg}`,
+      1738 |         )
+    > 1739 |         .toBe(c.total);
+           |          ^
+      1740 |     }
+      1741 |   }
+      1742 | });
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1739:10
+
+    Error: Word file (5 questions, question 3 not built as a list): the file has 5 questions but the window accounts for 4 (valid 4, invalid 0); 9 minutes ago | 18 minutes ago | 22 minutes ago | 34_docx_5_questions_one_not_indented.docx | Valid (4) | Invalid (0) | #	Lead	Correct | 1	Qa_1: Which one is the colour?	green | 2	Qa_2 which one is the fruit?	pineapple | 3	Qa_4 Which is the corret answer?	3
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 5
+    Received: 4
+
+      1737 |           `Word file (${c.what}): the file has ${c.total} questions but the window accounts for ${seen} (valid ${r.valid}, invalid ${r.invalid}); ${r.msg}`,
+      1738 |         )
+    > 1739 |         .toBe(c.total);
+           |          ^
+      1740 |     }
+      1741 |   }
+      1742 | });
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1739:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/questions-QB-10-Bulk-Add-with-a-valid-csv-xlsx-and-docx-file-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/questions-QB-10-Bulk-Add-with-a-valid-csv-xlsx-and-docx-file-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/questions-QB-10-Bulk-Add-with-a-valid-csv-xlsx-and-docx-file-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/questions-QB-10-Bulk-Add-with-a-valid-csv-xlsx-and-docx-file-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/questions-QB-10-Bulk-Add-with-a-valid-csv-xlsx-and-docx-file-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/questions.spec.ts:1744:5 › QB-11: Bulk Add with bad rows, a missing column, an empty file, headers only, a wrong type 
+
+    Error: a row without the explanation (required in Add Question): valid rows
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      1803 |       `QB-11 | ${c.what}: valid ${r.valid}, invalid ${r.invalid}, added ${after - before}; message ${JSON.stringify(r.msg)}; window ${JSON.stringify(r.winText.slice(0, 300))}`,
+      1804 |     );
+    > 1805 |     expect.soft(r.valid ?? 0, `${c.what}: valid rows`).toBe(c.valid);
+           |                                                        ^
+      1806 |     expect.soft(after - before, `${c.what}: questions added`).toBe(c.valid);
+      1807 |     expect
+      1808 |       .soft(
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1805:56
+
+    Error: a row without the explanation (required in Add Question): questions added
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      1804 |     );
+      1805 |     expect.soft(r.valid ?? 0, `${c.what}: valid rows`).toBe(c.valid);
+    > 1806 |     expect.soft(after - before, `${c.what}: questions added`).toBe(c.valid);
+           |                                                               ^
+      1807 |     expect
+      1808 |       .soft(
+      1809 |         r.msg.length +
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1806:63
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/questions-QB-11-Bulk-Add-w-37346-e-headers-only-a-wrong-type-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/questions-QB-11-Bulk-Add-w-37346-e-headers-only-a-wrong-type-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/questions-QB-11-Bulk-Add-w-37346-e-headers-only-a-wrong-type-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/questions-QB-11-Bulk-Add-w-37346-e-headers-only-a-wrong-type-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/questions-QB-11-Bulk-Add-w-37346-e-headers-only-a-wrong-type-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/questions.spec.ts:1932:5 › QB-11b (extra test): every Bulk Add sample file, one by one (nothing is saved) 
+
+    Error: 33_docx_two_red_answers_in_one_question.docx: valid rows
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 0
+
+      1969 |     }
+      1970 |     if (c.valid !== undefined)
+    > 1971 |       expect.soft(r.valid ?? 0, `${c.f}: valid rows`).toBe(c.valid);
+           |                                                       ^
+      1972 |     if (c.invalid !== undefined)
+      1973 |       expect.soft(r.invalid ?? 0, `${c.f}: invalid rows`).toBe(c.invalid);
+      1974 |     if (c.reason)
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1971:55
+
+    Error: 33_docx_two_red_answers_in_one_question.docx: invalid rows
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 3
+
+      1971 |       expect.soft(r.valid ?? 0, `${c.f}: valid rows`).toBe(c.valid);
+      1972 |     if (c.invalid !== undefined)
+    > 1973 |       expect.soft(r.invalid ?? 0, `${c.f}: invalid rows`).toBe(c.invalid);
+           |                                                           ^
+      1974 |     if (c.reason)
+      1975 |       expect
+      1976 |         .soft(r.invalidText, `${c.f}: reason on the Invalid tab`)
+        at /home/haider/Documents/risetech/peered-tests/tests/questions.spec.ts:1973:59
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/questions-QB-11b-extra-tes-17f00-ne-by-one-nothing-is-saved--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/questions-QB-11b-extra-tes-17f00-ne-by-one-nothing-is-saved--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/questions-QB-11b-extra-tes-17f00-ne-by-one-nothing-is-saved--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/questions-QB-11b-extra-tes-17f00-ne-by-one-nothing-is-saved--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/questions-QB-11b-extra-tes-17f00-ne-by-one-nothing-is-saved--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › tests/questions.spec.ts:994:5 › QB-02b (extra test): plain options are sorted alphabetically and the correct answer stays on its text 
+    [chromium] › tests/questions.spec.ts:1603:5 › QB-10: Bulk Add with a valid .csv, .xlsx and .docx file 
+    [chromium] › tests/questions.spec.ts:1744:5 › QB-11: Bulk Add with bad rows, a missing column, an empty file, headers only, a wrong type 
+    [chromium] › tests/questions.spec.ts:1932:5 › QB-11b (extra test): every Bulk Add sample file, one by one (nothing is saved) 
+  34 passed (1.0h)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
