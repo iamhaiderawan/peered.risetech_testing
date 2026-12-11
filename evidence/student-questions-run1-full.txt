@@ -1,0 +1,140 @@
+
+Running 17 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:11:6 › log in as faculty and save the session (8.1s)
+  ✓   2 [setup] › tests/auth.setup.ts:40:6 › log in as student and save the session (8.7s)
+  ✓   3 [setup] › tests/auth.setup.ts:69:6 › log in as junior faculty and save the session (7.6s)
+SQ | SQ-00 | start: {"startRows":0,"startStudentTile":0,"startBadge":4,"startBank":4} course numbers: {"badge":4,"studentTile":0,"bankTile":4,"totalTile":4}
+  ✓   4 [chromium] › tests/studentquestions.spec.ts:557:5 › SQ-00: clean start (delete leftovers, note the starting numbers) (48.0s)
+SQ | SQ-01 | address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee?tab=student-questions
+SQ | SQ-01 | buttons: ["Dashboard","Courses","Review Questions","ENA","OSCE"," [Switch to dark mode]","Dr. Asad [Account Settings]","(no name)","Switch Course","Active","Student Activity: Enabled"," [Copy join code]","Watch Guide [Watch Guide]","Manage Members","Overview","Resources","Question Bank","Student Questions","Contests","Teams","Leaderboard","Help Requests","Export (DISABLED)"," [Back to top]","Private BankManage private question bank","Departmental BankAccess departmental ban"]
+SQ | SQ-01 | numbers: {"badge":4,"studentTile":0,"bankTile":4,"totalTile":4}
+  ✓   5 [chromium] › tests/studentquestions.spec.ts:587:5 › SQ-01: empty state; search and Export are not usable (20.7s)
+SQ | SQ-02 | student address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/my-questions
+SQ | SQ-02-student-saved | the add page address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/add-question
+SQ | SQ-02-student-saved | saved: true, took 224 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-02 | the student's row: "qa_sq_first 0 0 just now"
+SQ | SQ-02 | the student's columns: ["Question","Rating","Number of Answers","Created"]
+SQ | SQ-02 | the My Questions tile: 0 -> 1
+SQ | SQ-02 | the faculty's row: "qa_sq_first 0 Muhammad Ali mali just now"
+SQ | SQ-02 | the faculty's columns: ["Question","Rating","Name","Username","Created","Actions"]
+SQ | SQ-02 | the row's buttons: [" [Manual Review]","(no name)"," [Delete Question]"]
+  ✓   6 [chromium] › tests/studentquestions.spec.ts:623:5 › SQ-02: a student writes a question and the faculty sees it with his name (6.3m)
+SQ | SQ-02b-student-saved | the Questions menu: []
+SQ | SQ-02b-student-saved | the add page address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/add-question
+SQ | SQ-02b-student-saved | saved: true, took 3 s, messages: ["Saving...","Tags","Select tags","Question Added Successfully"]
+  ✓   7 [chromium] › tests/studentquestions.spec.ts:697:5 › SQ-02b (extra test): the second way to add a question (Questions menu in the top bar) (1.8m)
+SQ | SQ-02c-a | message: ["Lead-In Is Required","Lead-in is required"]
+SQ | SQ-02c-a | no lead-in: message "Lead-In Is Required | Lead-in is required", saved: false
+SQ | SQ-02c-b | message: ["Please Select One Correct Answer","Tags","Select tags","Please select one correct answer"]
+SQ | SQ-02c-b | no correct answer chosen: message "Please Select One Correct Answer | Tags | Select tags | Please select one correct answer", saved: false
+SQ | SQ-02c-c | message: ["Explanation & References Is Required","Tags","Select tags","Explanation & References is required"]
+SQ | SQ-02c-c | no explanation: message "Explanation & References Is Required | Tags | Select tags | Explanation & References is required", saved: false
+SQ | SQ-02c-d | message: ["Duplicate Options Are Not Allowed","Tags","Select tags"]
+SQ | SQ-02c-d | two options with the same text: message "Duplicate Options Are Not Allowed | Tags | Select tags", saved: false
+  ✓   8 [chromium] › tests/studentquestions.spec.ts:721:5 › SQ-02c (extra test): wrong data in the student's form is refused (3.2m)
+SQ | SQ-02d | tile: 2 list: 2 title: "My Questions 2"
+SQ | SQ-02d | columns: ["Question","Rating","Number of Answers","Created"]
+SQ | SQ-02d | the row: "qa_sq_first 0 0 7 minutes ago"
+SQ | SQ-02d | buttons in the student's row: []
+SQ | SQ-02d | no match shows: "PeerEd Courses Dashboard Questions OSCE 0 Muhammad Ali My Questions 2 qa_course ​ ​ Add Question Select all qa1 qa2 No results found for \"zzz_no_such_question_zzz\" Powered by RISETech | © 2026 All rig"
+  ✓   9 [chromium] › tests/studentquestions.spec.ts:798:5 › SQ-02d (extra test): the student's My Questions list (count, search, columns, rights) (2.0m)
+SQ | SQ-03 | rows: 2
+SQ | SQ-03 | search in capital letters finds: 1
+SQ | SQ-03 | no match shows: "PeerEd Dashboard Courses Banks Review Questions ENA OSCE Dr. Asad qa_course Cardiology Switch Course Active Student Activity: Enabled JOIN CODE: ZWFECTKXBV Watch Guide 1 Students 6 Questions Manage Members Overview Resources Question Bank Student Que"
+SQ | SQ-03 | export file: qa_course_MCQs.xlsx 20776 bytes
+SQ | SQ-03 | export columns: ["Q. No.","Username","Rating","Cognition","Vignette","Lead","Explanation & References","Correct","A","B","C","D","Cover Test","Inconsistent Option Lengths","Spelling Error"] data rows: 2
+  ✓  10 [chromium] › tests/studentquestions.spec.ts:881:5 › SQ-03: search and Export on the Student Questions tab (31.6s)
+NOTE | the faculty session was lost: logging in again (time 1)
+SQ | SQ-04 | numbers: {"badge":6,"studentTile":2,"bankTile":4,"totalTile":6} list: 2
+NOTE | the header badge (6) matches Total Questions (student 2, bank 4, total 6)
+  ✓  11 [chromium] › tests/studentquestions.spec.ts:972:5 › SQ-04 (extra test): the counts after the students' questions (36.8s)
+SQ | SQ-05 | the faculty's buttons on a row: [" [Manual Review]","(no name)"," [Delete Question]"]
+SQ | SQ-05 | buttons in the row: 3
+SQ | SQ-05 | the middle button hover text: "Add to Question Bank"
+NOTE | the Add to Question Bank button has NO accessible name (the other two buttons have one)
+SQ | SQ-05 | Manual Review address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/student-questions/6b1a723e2b1da2761a423bc8/manual-review
+SQ | SQ-05 | Manual Review buttons: ["Dashboard","Courses","Review Questions","ENA","OSCE"," [Switch to dark mode]","Dr. Asad [Account Settings]","(no name)","Watch Guide [Watch Guide]","Prev","Next","Reset (DISABLED)","Save Review (DISABLED)","Cover Test","Inconsistent Lengths","Spelling Error2"," [Back to top]","Private BankManage private question bank","Departmental BankAccess departmental ban"]
+  ✓  12 [chromium] › tests/studentquestions.spec.ts:1013:5 › SQ-05 (extra test): the buttons on a student question (faculty) (30.8s)
+SQ | SQ-06 | the page that opened: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/add-question/6b1a72c52b1da2761a423bc9
+SQ | SQ-06 | the filled fields: ["qa_sq_second scenario","x","qa_sq_second","x","one","x","two","x","three","x","four","x","qa_sq_second explanation","x"]
+SQ | SQ-06 | after Save to Bank the page is: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/add-question/6b1a72c52b1da2761a423bc9 messages: ["Saving to Bank...","Question Added Successfully","Question Feedback","qa_sq_second scenario","qa_sq_second","Cover Test","Inconsistent Option Lengths","one","two","three"]
+SQ | SQ-06 | numbers before: {"badge":6,"studentTile":2,"bankTile":4,"totalTile":6} after: {"badge":7,"studentTile":2,"bankTile":5,"totalTile":7}
+SQ | SQ-06 | still on the Student Questions tab: true
+SQ | SQ-06 | the row in the bank: "qa_sq_second Dr. Asad Mansoor Khan Not Reviewed 5 minutes ago"
+NOTE | after Save to Bank the question stays the Student Questions tab (student tile 2 -> 2, bank 4 -> 5, total 6 -> 7, header badge 6 -> 7)
+SQ | SQ-06 | the student still sees it in My Questions: true
+  ✘  13 [chromium] › tests/studentquestions.spec.ts:1087:5 › SQ-06 (extra test): the faculty adds a student question to the Question Bank (7.8m)
+SQ | SQ-07 | the pop-up: "Delete Student's Question This will permanently delete this question along with all of its attempt data from other students, comments, help requests, and reviews. This action cannot be undone. Delete"
+SQ | SQ-07 | message: ["Deleting...","Question And All Related Data Deleted Successfully","6 Questions","1","No results found for \"qa_sq_first\""]
+SQ | SQ-07 | rows before: 2 after: 0
+NOTE | the saved session of this user had expired: logging in again
+  ✓  14 [chromium] › tests/studentquestions.spec.ts:1204:5 › SQ-07 (extra test): the faculty deletes a student question (1.7m)
+NOTE | the saved session of this user had expired: logging in again
+SQ | SQ-08-student-saved | the add page address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/add-question
+SQ | SQ-08-student-saved | saved: true, took 3 s, messages: ["Saving...","Question Added Successfully"]
+NOTE | the saved session of this user had expired: logging in again
+SQ | SQ-08 | address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee?tab=student-questions
+SQ | SQ-08 | the junior's buttons on a row: [" [Manual Review]"]
+SQ | SQ-08 | Export for the junior: true
+  ✓  15 [chromium] › tests/studentquestions.spec.ts:1252:5 › SQ-08 (extra test): a junior faculty on the Student Questions tab (2.0m)
+NOTE | the saved session of this user had expired: logging in again
+SQ | SQ-09 | the student ends on: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/dashboard
+  ✓  16 [chromium] › tests/studentquestions.spec.ts:1318:5 › SQ-09 (extra test): a student has no access to the faculty tab (1.1m)
+SQ | SQ-99 | rows: 0 numbers: {"badge":4,"studentTile":0,"bankTile":4,"totalTile":4} start: {"startRows":0,"startStudentTile":0,"startBadge":4,"startBank":4}
+  ✓  17 [chromium] › tests/studentquestions.spec.ts:1341:5 › SQ-99: clean-up (delete everything made by the tests and compare the numbers) (1.2m)
+
+
+  1) [chromium] › tests/studentquestions.spec.ts:1087:5 › SQ-06 (extra test): the faculty adds a student question to the Question Bank 
+
+    Error: Save to Bank did not finish in 5 minutes (Saving to Bank... | Question Added Successfully | Question Feedback | qa_sq_second scenario | qa_sq_second)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      1145 |       `Save to Bank did not finish in 5 minutes (${[...seen].slice(0, 5).join(" | ")})`,
+      1146 |     )
+    > 1147 |     .toBe(true);
+           |      ^
+      1148 |
+      1149 |   const after = await courseNumbers(page);
+      1150 |   say(
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1147:6
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-06-ext-8e2ac-estion-to-the-Question-Bank-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/studentquestions.spec.ts:1087:5 › SQ-06 (extra test): the faculty adds a student question to the Question Bank 
+  16 passed (30.7m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
+npm notice
+npm notice New minor version of npm available! 11.6.2 -> 11.21.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
+npm notice To update run: npm install -g npm@11.21.3
+npm notice

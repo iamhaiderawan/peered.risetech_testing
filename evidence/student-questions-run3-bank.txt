@@ -1,0 +1,282 @@
+
+Running 16 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:11:6 › log in as faculty and save the session (8.2s)
+  ✓   2 [setup] › tests/auth.setup.ts:40:6 › log in as student and save the session (8.6s)
+  ✓   3 [setup] › tests/auth.setup.ts:69:6 › log in as junior faculty and save the session (7.9s)
+  ✓   4 [setup] › tests/auth.setup.ts:102:6 › log in as senior faculty and save the session (7.9s)
+SQ | SQ-00 | the tag of this run's journey questions: j3o9j
+SQ | SQ-00 | start: {"startRows":0,"startStudentTile":0,"startBadge":5,"startBank":5} course numbers: {"badge":5,"studentTile":0,"bankTile":5,"totalTile":5}
+  ✓   5 [chromium] › tests/studentquestions.spec.ts:689:5 › SQ-00: clean start (delete leftovers, note the starting numbers) (2.1m)
+SQ | SQ-02b-student-saved | the Questions menu: []
+SQ | SQ-02b-student-saved | the add page address: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/student/add-question
+SQ | SQ-02b-student-saved | saved: true, took 172 s, messages: ["Saving...","Question Added Successfully"]
+  ✓   6 [chromium] › tests/studentquestions.spec.ts:831:5 › SQ-02b (extra test): the second way to add a question (Questions menu in the top bar) (4.8m)
+SQ | SQ-06 | the page that opened: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/add-question/6b1b878ad48e4bcc4c03dada
+SQ | SQ-06 | the filled fields: ["qa_sq_second scenario","x","qa_sq_second","x","one","x","two","x","three","x","four","x","qa_sq_second explanation","x"]
+SQ | SQ-06-save | saved: true, took 3 s, messages: ["Saving to Bank...","Question Added Successfully"]
+SQ | SQ-06 | after Save to Bank the page is: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee
+SQ | SQ-06 | numbers before: {"badge":6,"studentTile":1,"bankTile":5,"totalTile":6} after: {"badge":7,"studentTile":1,"bankTile":6,"totalTile":7}
+SQ | SQ-06 | still on the Student Questions tab: true
+SQ | SQ-06 | the row in the bank: "qa_sq_second Dr. Asad Mansoor Khan Not Reviewed just now"
+NOTE | after Save to Bank the question stays the Student Questions tab (student tile 1 -> 1, bank 5 -> 6, total 6 -> 7, header badge 6 -> 7)
+SQ | SQ-06 | the student still sees it in My Questions: true
+  ✓   7 [chromium] › tests/studentquestions.spec.ts:1221:5 › SQ-06 (extra test): the faculty adds a student question to the Question Bank (2.5m)
+SQ | SQ-06b | the Add to Question Bank button after the question was added: disabled true hover text "Already in Question Bank"
+NOTE | after a student question was added to the Question Bank its Add button is disabled; hover text: "Already in Question Bank"
+  ✓   8 [chromium] › tests/studentquestions.spec.ts:1457:5 › SQ-06b (extra test): after a student question was added to the Question Bank, its Add button is disabled (16.7s)
+SQ | SQ-10-add | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-10 | buttons on a bank row (HoD): 4
+SQ | SQ-10-submit | pop-up: "Submit Question As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. To Review To Bank" buttons: ["(no name)","To Review","To Bank"]
+SQ | SQ-10-submit | message: ["Submit Question","As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead.","To Review","Adding to Bank...","1 Question Added To The Departmental Bank","Approved"]
+SQ | SQ-10 | pop-up: "Submit Question As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. To Review To Bank" messages: "Submit Question | As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. | To Review | Adding to Bank... | 1 Question Added To The Departmental Bank | Approved"
+SQ | SQ-10 | listed in Review Questions: true "N/A N/A qa_course Dr. Asad Mansoor Khan just now qa_sq_journey1_j3o9j Approved"
+SQ | SQ-10 | in the Departmental Bank: true "N/A N/A qa_course qa_sq_journey1_j3o9j - Dr. Asad Mansoor Khan just now"
+SQ | SQ-10 | Departmental Bank columns: ["Batch","Block","Course","Question","Topics","Author","Approved On","Actions"]
+  ✓   9 [chromium] › tests/studentquestions.spec.ts:1676:5 › SQ-10 (extra test): the HoD sends his own question straight to the Departmental Bank (1.4m)
+SQ | SQ-11-add-2 | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-11-submit-2 | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-11 | qa_sq_journey2_j3o9j: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review | Submit to HoD"
+SQ | SQ-11 | qa_sq_journey2_j3o9j: buttons on the row now: 2
+SQ | SQ-11-add-3 | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-11-submit-3 | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-11 | qa_sq_journey3_j3o9j: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review | Submit to HoD"
+SQ | SQ-11 | qa_sq_journey3_j3o9j: buttons on the row now: 2
+SQ | SQ-11-add-4 | saved: true, took 5 s, messages: ["Saving...","Question Added Successfully","Question Feedback"]
+SQ | SQ-11-submit-4 | message: ["1 Question Submitted To HoD","Under Review"]
+SQ | SQ-11 | qa_sq_journey4_j3o9j: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review"
+SQ | SQ-11 | qa_sq_journey4_j3o9j: buttons on the row now: 2
+  ✓  10 [chromium] › tests/studentquestions.spec.ts:1749:5 › SQ-11 (extra test): a senior faculty adds three questions and submits them to the HoD (3.5m)
+  ✘  11 [chromium] › tests/studentquestions.spec.ts:1792:5 › SQ-12 (extra test): the HoD sees the senior's questions in Review Questions (38.6s)
+  ✘  12 [chromium] › tests/studentquestions.spec.ts:1880:5 › SQ-13 (extra test): the HoD approves a question and it reaches the Departmental Bank (39.1s)
+  ✘  13 [chromium] › tests/studentquestions.spec.ts:1956:5 › SQ-14 (extra test): the HoD returns a question for revision (feedback is required) (38.1s)
+  ✘  14 [chromium] › tests/studentquestions.spec.ts:2037:5 › SQ-15 (extra test): the HoD rejects a question (38.1s)
+  ✘  15 [chromium] › tests/studentquestions.spec.ts:2095:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) (38.9s)
+NOTE | the faculty session was lost: logging in again (time 1)
+SQ | SQ-99 | rows: 0 numbers: {"badge":5,"studentTile":0,"bankTile":5,"totalTile":5} start: {"startRows":0,"startStudentTile":0,"startBadge":5,"startBank":5}
+SQ | SQ-99 | qa_sq_ rows left in Review Questions (it has no delete button): 0
+  ✓  16 [chromium] › tests/studentquestions.spec.ts:2140:5 › SQ-99: clean-up (delete everything made by the tests and compare the numbers) (2.4m)
+
+
+  1) [chromium] › tests/studentquestions.spec.ts:1792:5 › SQ-12 (extra test): the HoD sees the senior's questions in Review Questions 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.MuiDataGrid-row, tbody tr').first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.MuiDataGrid-row, tbody tr').first() with timeout 30000ms
+      - waiting for locator('.MuiDataGrid-row, tbody tr').first()
+
+
+      1594 |     who,
+      1595 |   );
+    > 1596 |   await expect(listRows(p).first()).toBeVisible({ timeout: 30_000 });
+           |                                     ^
+      1597 |   for (let pg = 0; pg < 6; pg++) {
+      1598 |     const row = rowOf(p, lead);
+      1599 |     if (await row.isVisible().catch(() => false)) return row;
+        at reviewRow (/home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1596:37)
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1798:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-12-ext-d0c48-estions-in-Review-Questions-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-12-ext-d0c48-estions-in-Review-Questions-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-12-ext-d0c48-estions-in-Review-Questions-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-12-ext-d0c48-estions-in-Review-Questions-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-12-ext-d0c48-estions-in-Review-Questions-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests/studentquestions.spec.ts:1880:5 › SQ-13 (extra test): the HoD approves a question and it reaches the Departmental Bank 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.MuiDataGrid-row, tbody tr').first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.MuiDataGrid-row, tbody tr').first() with timeout 30000ms
+      - waiting for locator('.MuiDataGrid-row, tbody tr').first()
+
+
+      1594 |     who,
+      1595 |   );
+    > 1596 |   await expect(listRows(p).first()).toBeVisible({ timeout: 30_000 });
+           |                                     ^
+      1597 |   for (let pg = 0; pg < 6; pg++) {
+      1598 |     const row = rowOf(p, lead);
+      1599 |     if (await row.isVisible().catch(() => false)) return row;
+        at reviewRow (/home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1596:37)
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1886:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-13-ext-89189-aches-the-Departmental-Bank-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-13-ext-89189-aches-the-Departmental-Bank-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-13-ext-89189-aches-the-Departmental-Bank-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-13-ext-89189-aches-the-Departmental-Bank-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-13-ext-89189-aches-the-Departmental-Bank-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests/studentquestions.spec.ts:1956:5 › SQ-14 (extra test): the HoD returns a question for revision (feedback is required) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.MuiDataGrid-row, tbody tr').first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.MuiDataGrid-row, tbody tr').first() with timeout 30000ms
+      - waiting for locator('.MuiDataGrid-row, tbody tr').first()
+
+
+      1594 |     who,
+      1595 |   );
+    > 1596 |   await expect(listRows(p).first()).toBeVisible({ timeout: 30_000 });
+           |                                     ^
+      1597 |   for (let pg = 0; pg < 6; pg++) {
+      1598 |     const row = rowOf(p, lead);
+      1599 |     if (await row.isVisible().catch(() => false)) return row;
+        at reviewRow (/home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1596:37)
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1962:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-14-ext-121b6-ision-feedback-is-required--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-14-ext-121b6-ision-feedback-is-required--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-14-ext-121b6-ision-feedback-is-required--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-14-ext-121b6-ision-feedback-is-required--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-14-ext-121b6-ision-feedback-is-required--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests/studentquestions.spec.ts:2037:5 › SQ-15 (extra test): the HoD rejects a question 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.MuiDataGrid-row, tbody tr').first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.MuiDataGrid-row, tbody tr').first() with timeout 30000ms
+      - waiting for locator('.MuiDataGrid-row, tbody tr').first()
+
+
+      1594 |     who,
+      1595 |   );
+    > 1596 |   await expect(listRows(p).first()).toBeVisible({ timeout: 30_000 });
+           |                                     ^
+      1597 |   for (let pg = 0; pg < 6; pg++) {
+      1598 |     const row = rowOf(p, lead);
+      1599 |     if (await row.isVisible().catch(() => false)) return row;
+        at reviewRow (/home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1596:37)
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:2043:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-15-extra-test-the-HoD-rejects-a-question-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-15-extra-test-the-HoD-rejects-a-question-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-15-extra-test-the-HoD-rejects-a-question-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-15-extra-test-the-HoD-rejects-a-question-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-15-extra-test-the-HoD-rejects-a-question-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests/studentquestions.spec.ts:2095:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/no questions found/i).or(locator('.MuiDataGrid-row, tbody tr').first())
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/no questions found/i).or(locator('.MuiDataGrid-row, tbody tr').first()) with timeout 30000ms
+      - waiting for getByText(/no questions found/i).or(locator('.MuiDataGrid-row, tbody tr').first())
+
+
+      1613 |     who,
+      1614 |   );
+    > 1615 |   await expect(p.getByText(EMPTY).or(listRows(p).first())).toBeVisible({
+           |                                                            ^
+      1616 |     timeout: 30_000,
+      1617 |   });
+      1618 |   const sb = searchBox(p);
+        at deptRow (/home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:1615:60)
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:2101:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium] › tests/studentquestions.spec.ts:1792:5 › SQ-12 (extra test): the HoD sees the senior's questions in Review Questions 
+    [chromium] › tests/studentquestions.spec.ts:1880:5 › SQ-13 (extra test): the HoD approves a question and it reaches the Departmental Bank 
+    [chromium] › tests/studentquestions.spec.ts:1956:5 › SQ-14 (extra test): the HoD returns a question for revision (feedback is required) 
+    [chromium] › tests/studentquestions.spec.ts:2037:5 › SQ-15 (extra test): the HoD rejects a question 
+    [chromium] › tests/studentquestions.spec.ts:2095:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) 
+  11 passed (21.0m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,135 @@
+
+Running 13 tests using 1 worker
+
+  ✓   1 [setup] › tests/auth.setup.ts:11:6 › log in as faculty and save the session (7.5s)
+  ✓   2 [setup] › tests/auth.setup.ts:40:6 › log in as student and save the session (8.6s)
+  ✓   3 [setup] › tests/auth.setup.ts:69:6 › log in as junior faculty and save the session (7.4s)
+  ✓   4 [setup] › tests/auth.setup.ts:102:6 › log in as senior faculty and save the session (7.9s)
+SQ | SQ-00 | the tag of this run's journey questions: kwwbj
+SQ | SQ-00 | start: {"startRows":0,"startStudentTile":0,"startBadge":5,"startBank":5} course numbers: {"badge":5,"studentTile":0,"bankTile":5,"totalTile":5}
+  ✓   5 [chromium] › tests/studentquestions.spec.ts:721:5 › SQ-00: clean start (delete leftovers, note the starting numbers) (44.0s)
+SQ | SQ-10-add | saved: true, took 156 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-10 | buttons on a bank row (HoD): 4
+SQ | SQ-10-submit | pop-up: "Submit Question As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. To Review To Bank" buttons: ["(no name)","To Review","To Bank"]
+SQ | SQ-10-submit | message: ["Submit Question","As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead.","To Review","Adding to Bank...","1 Question Added To The Departmental Bank","Approved"]
+SQ | SQ-10 | pop-up: "Submit Question As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. To Review To Bank" messages: "Submit Question | As the HoD for this course, you can add 1 question directly to the Departmental Bank, or send it to the review queue instead. | To Review | Adding to Bank... | 1 Question Added To The Departmental Bank | Approved"
+SQ | SQ-10 | listed in Review Questions: true "N/A N/A qa_course Dr. Asad Mansoor Khan just now qa_sq_journey1_kwwbj Approved"
+SQ | SQ-10 | in the Departmental Bank: true "N/A N/A qa_course qa_sq_journey1_kwwbj - Dr. Asad Mansoor Khan just now"
+SQ | SQ-10 | Departmental Bank columns: ["Batch","Block","Course","Question","Topics","Author","Approved On","Actions"]
+  ✓   6 [chromium] › tests/studentquestions.spec.ts:1708:5 › SQ-10 (extra test): the HoD sends his own question straight to the Departmental Bank (3.9m)
+SQ | SQ-11-add-2 | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-11-submit-2 | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-11 | qa_sq_journey2_kwwbj: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review | Submit to HoD"
+SQ | SQ-11 | qa_sq_journey2_kwwbj: buttons on the row now: 2
+SQ | SQ-11-add-3 | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully"]
+SQ | SQ-11-submit-3 | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-11 | qa_sq_journey3_kwwbj: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review | Submit to HoD"
+SQ | SQ-11 | qa_sq_journey3_kwwbj: buttons on the row now: 2
+SQ | SQ-11-add-4 | saved: true, took 5 s, messages: ["Saving...","Question Added Successfully","Question Feedback"]
+SQ | SQ-11-submit-4 | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-11 | qa_sq_journey4_kwwbj: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review | Submit to HoD"
+SQ | SQ-11 | qa_sq_journey4_kwwbj: buttons on the row now: 2
+  ✓   7 [chromium] › tests/studentquestions.spec.ts:1781:5 › SQ-11 (extra test): a senior faculty adds three questions and submits them to the HoD (3.6m)
+SQ | SQ-12 | qa_sq_journey2_kwwbj: "N/A N/A qa_course Umar Ahmad 2 minutes ago qa_sq_journey2_kwwbj Under Review"
+SQ | SQ-12 | qa_sq_journey3_kwwbj: "N/A N/A qa_course Umar Ahmad 1 minute ago qa_sq_journey3_kwwbj Under Review"
+SQ | SQ-12 | qa_sq_journey4_kwwbj: "N/A N/A qa_course Umar Ahmad just now qa_sq_journey4_kwwbj Under Review"
+SQ | SQ-12 | Review Questions columns: ["Batch","Block","Course","Submitted By","Submitted At","Question","Status","Actions"]
+SQ | SQ-12 | the hover texts of the three icons: ["Approve","Return for Revision","Reject"]
+NOTE | the notification button was not found by the test
+  ✓   8 [chromium] › tests/studentquestions.spec.ts:1824:5 › SQ-12 (extra test): the HoD sees the senior's questions in Review Questions (37.0s)
+NOTE | the saved login of faculty@gmail.com is old: logging in again
+SQ | SQ-13-approve | pop-up: "Approve Question This question will be marked Approved and added to the Departmental Bank. This cannot be undone. Approve" buttons: ["(no name)","Approve"]
+SQ | SQ-13-approve | message: ["5 minutes ago","Approve Question","This question will be marked Approved and added to the Departmental Bank. This cannot be undone.","Approving...","Question Approved","Approve"]
+SQ | SQ-13 | message after Approve: "5 minutes ago | Approve Question | This question will be marked Approved and added to the Departmental Bank. This cannot be undone. | Approving... | Question Approved | Approve"
+SQ | SQ-13 | the three icons are disabled after approval: [true,true,true]
+SQ | SQ-13 | in the Departmental Bank: true "N/A N/A qa_course qa_sq_journey2_kwwbj - Umar Ahmad just now"
+NOTE | the saved login of faculty_demo@gmail.com is old: logging in again
+SQ | SQ-13 | the senior's buttons on the approved question: 2
+  ✓   9 [chromium] › tests/studentquestions.spec.ts:1912:5 › SQ-13 (extra test): the HoD approves a question and it reaches the Departmental Bank (1.7m)
+SQ | SQ-14-revision | pop-up: "Return for Revision Feedback for the faculty (required) Feedback for the faculty (required) Send Back for Revision" buttons: ["(no name)","Send Back for Revision (DISABLED)"]
+SQ | SQ-14-revision | "Send Back for Revision" with an empty feedback box is disabled: true
+SQ | SQ-14-revision | message: ["Return for Revision","Feedback for the faculty (required)","Send Back for Revision","Revision Requested"]
+SQ | SQ-14 | message after Send Back: "Return for Revision | Feedback for the faculty (required) | Send Back for Revision | Revision Requested"
+SQ | SQ-14 | the senior's buttons on the returned question: 4 (green arrow disabled: false )
+NOTE | the HoD's feedback text ("please fix") is NOT visible to the senior on the Question Bank list or on the Manual Review page
+SQ | SQ-14-resubmit | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-14 | the senior sends it again: "1 Question Submitted To HoD | Under Review | Submit to HoD" pop-up: ""
+  ✓  10 [chromium] › tests/studentquestions.spec.ts:1988:5 › SQ-14 (extra test): the HoD returns a question for revision (feedback is required) (2.3m)
+SQ | SQ-15-reject | pop-up: "Reject Question Reason (optional) Reason (optional) Reject Question" buttons: ["(no name)","Reject Question"]
+SQ | SQ-15-reject | message: ["Reject Question","Reason (optional)","Question Rejected"]
+SQ | SQ-15 | message after Reject: "Reject Question | Reason (optional) | Question Rejected"
+SQ | SQ-15 | the senior's buttons on the rejected question: 4 (green arrow disabled: true )
+NOTE | a rejected question can be edited and deleted by the senior but cannot be sent to the HoD again (green arrow disabled)
+  ✓  11 [chromium] › tests/studentquestions.spec.ts:2069:5 › SQ-15 (extra test): the HoD rejects a question (1.4m)
+SQ | SQ-16 | qa_sq_journey1_kwwbj: delete pop-up: "Delete Question This question will be permanently removed from the Departmental Bank. This cannot be undone. Delete"
+SQ | SQ-16-j | message: ["Deleting...","Question Deleted","12","No questions match the selected filters."]
+SQ | SQ-16 | qa_sq_journey1_kwwbj: message after the delete: "Deleting... | Question Deleted | 12 | No questions match the selected filters."
+SQ | SQ-16 | qa_sq_journey1_kwwbj: Question Bank row after the delete: status Approved, green arrow disabled true
+SQ | SQ-16 | qa_sq_journey2_kwwbj: delete pop-up: "Delete Question This question will be permanently removed from the Departmental Bank. This cannot be undone. Delete"
+SQ | SQ-16-j | message: ["Deleting...","Question Deleted","11","No questions match the selected filters."]
+SQ | SQ-16 | qa_sq_journey2_kwwbj: message after the delete: "Deleting... | Question Deleted | 11 | No questions match the selected filters."
+SQ | SQ-16 | qa_sq_journey2_kwwbj: Question Bank row after the delete: status Approved, green arrow disabled true
+  ✘  12 [chromium] › tests/studentquestions.spec.ts:2127:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) (1.3m)
+SQ | SQ-99 | rows: 0 numbers: {"badge":5,"studentTile":0,"bankTile":5,"totalTile":5} start: {"startRows":0,"startStudentTile":0,"startBadge":5,"startBank":5}
+SQ | SQ-99 | qa_sq_ rows left in Review Questions (it has no delete button): 0
+  ✓  13 [chromium] › tests/studentquestions.spec.ts:2172:5 › SQ-99: clean-up (delete everything made by the tests and compare the numbers) (1.6m)
+
+
+  1) [chromium] › tests/studentquestions.spec.ts:2127:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) 
+
+    Error: qa_sq_journey1_kwwbj: after the delete from the Departmental Bank its Question Bank row still says Approved (and cannot be sent again)
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Approved"
+
+      2165 |         `${lead}: after the delete from the Departmental Bank its Question Bank row still says Approved (and cannot be sent again)`,
+      2166 |       )
+    > 2167 |       .not.toBe("Approved");
+           |            ^
+      2168 |   }
+      2169 | });
+      2170 |
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:2167:12
+
+    Error: qa_sq_journey2_kwwbj: after the delete from the Departmental Bank its Question Bank row still says Approved (and cannot be sent again)
+
+    expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not "Approved"
+
+      2165 |         `${lead}: after the delete from the Departmental Bank its Question Bank row still says Approved (and cannot be sent again)`,
+      2166 |       )
+    > 2167 |       .not.toBe("Approved");
+           |            ^
+      2168 |   }
+      2169 | });
+      2170 |
+        at /home/haider/Documents/risetech/peered-tests/tests/studentquestions.spec.ts:2167:12
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/studentquestions-SQ-16-ext-9d5a1-its-Question-Bank-row-says--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests/studentquestions.spec.ts:2127:5 › SQ-16 (extra test): a question deleted from the Departmental Bank (what its Question Bank row says) 
+  12 passed (17.8m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,45 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 [setup] › tests/auth.setup.ts:11:6 › log in as faculty and save the session (6.8s)
+  ✓  2 [setup] › tests/auth.setup.ts:40:6 › log in as student and save the session (7.3s)
+  ✓  3 [setup] › tests/auth.setup.ts:69:6 › log in as junior faculty and save the session (5.5s)
+  ✓  4 [setup] › tests/auth.setup.ts:102:6 › log in as senior faculty and save the session (6.4s)
+SQ | SQ-00 | the tag of this run's journey questions: sdzro
+SQ | SQ-00 | start: {"startRows":0,"startStudentTile":0,"startBadge":4,"startBank":4} course numbers: {"badge":4,"studentTile":0,"bankTile":4,"totalTile":4}
+  ✓  5 [chromium] › tests/studentquestions.spec.ts:721:5 › SQ-00: clean start (delete leftovers, note the starting numbers) (42.1s)
+SQ | SQ-11-add-2 | saved: true, took 155 s, messages: ["Saving...","Question Added Successfully","Question Feedback"]
+SQ | SQ-11-submit-2 | message: ["1 Question Submitted To HoD","Under Review"]
+SQ | SQ-11 | qa_sq_journey2_sdzro: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review"
+SQ | SQ-11 | qa_sq_journey2_sdzro: buttons on the row now: 2
+SQ | SQ-11-add-3 | saved: true, took 4 s, messages: ["Saving...","Question Added Successfully","Question Feedback"]
+SQ | SQ-11-submit-3 | message: ["1 Question Submitted To HoD","Under Review"]
+SQ | SQ-11 | qa_sq_journey3_sdzro: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review"
+SQ | SQ-11 | qa_sq_journey3_sdzro: buttons on the row now: 2
+SQ | SQ-11-add-4 | saved: true, took 3 s, messages: ["Saving...","Question Added Successfully","Question Feedback"]
+SQ | SQ-11-submit-4 | message: ["1 Question Submitted To HoD","Under Review"]
+SQ | SQ-11 | qa_sq_journey4_sdzro: status before Not Reviewed, pop-up "", messages "1 Question Submitted To HoD | Under Review"
+SQ | SQ-11 | qa_sq_journey4_sdzro: buttons on the row now: 2
+  ✓  6 [chromium] › tests/studentquestions.spec.ts:1781:5 › SQ-11 (extra test): a senior faculty adds three questions and submits them to the HoD (6.2m)
+SQ | SQ-14-revision | pop-up: "Return for Revision Feedback for the faculty (required) Feedback for the faculty (required) Send Back for Revision" buttons: ["(no name)","Send Back for Revision (DISABLED)"]
+SQ | SQ-14-revision | "Send Back for Revision" with an empty feedback box is disabled: true
+SQ | SQ-14-revision | message: ["Return for Revision","Feedback for the faculty (required)","Send Back for Revision","Revision Requested"]
+SQ | SQ-14 | message after Send Back: "Return for Revision | Feedback for the faculty (required) | Send Back for Revision | Revision Requested"
+SQ | SQ-14 | the senior's buttons on the returned question: 4 (green arrow disabled: false )
+SQ | SQ-14 | the question details page: https://dev-peer-learning-platform-frontend-431197112273.europe-west1.run.app/faculty/courses/6af55f1c1d34b3a65edffbee/question-bank/6b1bc42a4074b113d8fdff42 feedback box shown: true text shown: true
+SQ | SQ-14-resubmit | message: ["1 Question Submitted To HoD","Under Review","Submit to HoD"]
+SQ | SQ-14 | the senior sends it again: "1 Question Submitted To HoD | Under Review | Submit to HoD" pop-up: ""
+  ✓  7 [chromium] › tests/studentquestions.spec.ts:1988:5 › SQ-14 (extra test): the HoD returns a question for revision (feedback is required) (2.2m)
+NOTE | the saved login of faculty@gmail.com is old: logging in again
+SQ | SQ-99 | rows: 0 numbers: {"badge":4,"studentTile":0,"bankTile":4,"totalTile":4} start: {"startRows":0,"startStudentTile":0,"startBadge":4,"startBank":4}
+SQ | SQ-99 | qa_sq_ rows left in Review Questions (it has no delete button): 0
+  ✓  8 [chromium] › tests/studentquestions.spec.ts:2181:5 › SQ-99: clean-up (delete everything made by the tests and compare the numbers) (1.5m)
+
+  Slow test file: [chromium] › tests/studentquestions.spec.ts (10.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  8 passed (11.2m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
